@@ -1,15 +1,15 @@
-// Baseline / endline survey. The same 10 knowledge items (K) and 3 confidence items (C) are asked at both points.
+// Baseline / endline survey. The same 12 knowledge items (K) and 3 confidence items (C) are asked at both points.
 // About-you items (A) are asked at baseline only; feedback items (F) at endline only.
 // Knowledge items are different scenarios from the lesson quizzes, so the endline is not just a memory test.
 window.SURVEY = {
 ui: {
- en:{ baseTitle:"Before you start", baseIntro:"15 quick questions (about 5 minutes) to see what you know now. It is fine to choose \"I don't know\". You will not see right or wrong answers yet.",
+ en:{ baseTitle:"Before you start", baseIntro:"17 quick questions (about 5 minutes) to see what you know now. It is fine to choose \"I don't know\". You will not see right or wrong answers yet.",
   endTitle:"Final check", endIntro:"You finished all the lessons! Answer the same questions again so we can see what you learned.",
   begin:"Start", skip:"Skip for now", thanks:"Thank you!", thanksBase:"Now start the first lesson.", before:"Before", now:"Now", dk:"I don't know", item:"Question" },
- si:{ baseTitle:"ආරම්භ කිරීමට පෙර", baseIntro:"ඔබ දැනට දන්නා දේ බලන්න ඉක්මන් ප්‍රශ්න 15ක් (මිනිත්තු 5ක් පමණ). \"මම දන්නේ නැහැ\" තෝරාගැනීම කමක් නැහැ. හරි වැරදි පිළිතුරු දැන් පෙන්වන්නේ නැහැ.",
+ si:{ baseTitle:"ආරම්භ කිරීමට පෙර", baseIntro:"ඔබ දැනට දන්නා දේ බලන්න ඉක්මන් ප්‍රශ්න 17ක් (මිනිත්තු 5ක් පමණ). \"මම දන්නේ නැහැ\" තෝරාගැනීම කමක් නැහැ. හරි වැරදි පිළිතුරු දැන් පෙන්වන්නේ නැහැ.",
   endTitle:"අවසන් පරීක්ෂාව", endIntro:"ඔබ සියලු පාඩම් අවසන් කළා! ඔබ ඉගෙන ගත් දේ බලන්න එම ප්‍රශ්නවලටම නැවත පිළිතුරු දෙන්න.",
   begin:"ආරම්භ කරන්න", skip:"දැනට මඟ හරින්න", thanks:"ස්තූතියි!", thanksBase:"දැන් පළමු පාඩම ආරම්භ කරන්න.", before:"පෙර", now:"දැන්", dk:"මම දන්නේ නැහැ", item:"ප්‍රශ්නය" },
- ta:{ baseTitle:"தொடங்கும் முன்", baseIntro:"நீங்கள் இப்போது அறிந்ததைப் பார்க்க 15 சிறிய கேள்விகள் (சுமார் 5 நிமிடம்). \"எனக்குத் தெரியாது\" என்பதைத் தேர்வு செய்வது பரவாயில்லை. சரி, தவறு பதில்கள் இப்போது காட்டப்படாது.",
+ ta:{ baseTitle:"தொடங்கும் முன்", baseIntro:"நீங்கள் இப்போது அறிந்ததைப் பார்க்க 17 சிறிய கேள்விகள் (சுமார் 5 நிமிடம்). \"எனக்குத் தெரியாது\" என்பதைத் தேர்வு செய்வது பரவாயில்லை. சரி, தவறு பதில்கள் இப்போது காட்டப்படாது.",
   endTitle:"இறுதிச் சோதனை", endIntro:"எல்லாப் பாடங்களையும் முடித்துவிட்டீர்கள்! நீங்கள் கற்றதைப் பார்க்க அதே கேள்விகளுக்கு மீண்டும் பதிலளியுங்கள்.",
   begin:"தொடங்கு", skip:"இப்போது தவிர்", thanks:"நன்றி!", thanksBase:"இப்போது முதல் பாடத்தைத் தொடங்குங்கள்.", before:"முன்", now:"இப்போது", dk:"எனக்குத் தெரியாது", item:"கேள்வி" }
 },
@@ -54,6 +54,14 @@ items: [
   en:{q:"An app pays you for liking videos, then asks you to deposit Rs. 5,000. This is:", o:["A good job","A scam","Safe if your friends do it"]},
   si:{q:"වීඩියෝ ලයික් කළාට මුදල් දෙන ඇප් එකක්, පස්සේ රු. 5,000ක් තැන්පත් කරන්න කියනවා. මෙය:", o:["හොඳ රැකියාවක්","වංචාවක්","යාළුවෝ කරනවා නම් ආරක්ෂිතයි"]},
   ta:{q:"வீடியோக்களை like செய்யப் பணம் தரும் ஒரு ஆப், பின்னர் ரூ. 5,000 வைப்புச் செய்யச் சொல்கிறது. இது:", o:["நல்ல வேலை","மோசடி","நண்பர்கள் செய்தால் பாதுகாப்பானது"]}},
+ {id:"K11", type:"mcq", a:2,
+  en:{q:"Which password is safest?", o:["Your name and birth year","The same password for every account","A long mix of words, numbers and symbols"]},
+  si:{q:"වඩාත්ම ආරක්ෂිත මුරපදය කුමක්ද?", o:["ඔබේ නම සහ උපන් වර්ෂය","සෑම ගිණුමකටම එකම මුරපදය","වචන, ඉලක්කම් සහ සංකේත මිශ්‍ර දිගු මුරපදයක්"]},
+  ta:{q:"மிகவும் பாதுகாப்பான கடவுச்சொல் எது?", o:["உங்கள் பெயரும் பிறந்த ஆண்டும்","எல்லாக் கணக்குகளுக்கும் ஒரே கடவுச்சொல்","சொற்கள், எண்கள், குறியீடுகள் கலந்த நீண்ட கடவுச்சொல்"]}},
+ {id:"K12", type:"mcq", a:1,
+  en:{q:"What does two-step verification (2FA) do?", o:["It makes your phone faster","It adds a second check, like a code, after your password","It shares your password with friends"]},
+  si:{q:"පියවර දෙකේ තහවුරු කිරීම (2FA) කරන්නේ කුමක්ද?", o:["දුරකථනය වේගවත් කරනවා","මුරපදයට පසු කේතයක් වැනි දෙවන පරීක්ෂාවක් එකතු කරනවා","ඔබේ මුරපදය යාළුවන් සමඟ බෙදාගන්නවා"]},
+  ta:{q:"இரண்டு படிச் சரிபார்ப்பு (2FA) என்ன செய்கிறது?", o:["தொலைபேசியை வேகமாக்குகிறது","கடவுச்சொல்லுக்குப் பின் குறியீடு போன்ற இரண்டாவது சோதனையைச் சேர்க்கிறது","உங்கள் கடவுச்சொல்லை நண்பர்களுடன் பகிர்கிறது"]}},
  {id:"C1", type:"scale",
   en:{q:"I can tell when a call or SMS is a scam.", lo:"Not at all", hi:"Very sure"},
   si:{q:"ඇමතුමක් හෝ SMS එකක් වංචාවක්දැයි මට හඳුනාගත හැකියි.", lo:"කොහෙත්ම නැහැ", hi:"හොඳටම විශ්වාසයි"},
