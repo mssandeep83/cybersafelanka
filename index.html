@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5cad">
+<title>CyberSafeLanka</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* VOICE everyday, warm and plain: a friend on the bus, not a lecture
+   IDEA a handloom swatch book: each lesson is a woven, stitched fabric swatch
+   PICTURE one simple woven-ground illustration per card, large above the words
+   COLOUR white ground, signal blue #0b5cad leads, gold heart accent, one colour per lesson
+   TYPE the phone's own Sinhala/Tamil/Latin system fonts, nothing to download
+   LAYOUT one column, phone first: bar, picture, words, big buttons at thumb height */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d13);--ink:light-dark(#1d1218,#f6eef2);--soft:light-dark(#6e5a64,#c7b4bd);--surf:light-dark(#faf2f6,#24161e);--line:light-dark(#ecd9e2,#3c2833);--brand:#0b5cad;--gold:#f2b01e;--ok:light-dark(#1b7f3b,#5fd08a);--bad:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN","Noto Sans Tamil","Latha","Tamil Sangam MN",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
+.bar .t{flex:1;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:#fff}
+.ib svg{width:24px;height:24px}
+.exit{font-size:14px;font-weight:700;background:#fff;color:var(--brand);border-radius:22px;padding:0 14px;height:40px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.hero{background:var(--brand);color:#fff;padding:22px 18px 26px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(30px,9vw,38px);line-height:1.05;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;font-size:17px;opacity:.92;max-width:60%}
+.hero svg.spool{position:absolute;right:6px;bottom:-6px;width:150px;height:130px}
+.hero .lchip{margin-top:14px;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:600}
+.pad{padding:18px 16px}
+h2{font-size:22px;margin:4px 0 12px;line-height:1.2}
+.mods{display:grid;gap:14px}
+.mod{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;text-align:start;padding:12px;border-radius:16px;background:var(--surf);position:relative;width:100%}
+.mod::after{content:"";position:absolute;inset:5px;border:2px dashed var(--line);border-radius:12px;pointer-events:none}
+.mod .sw{height:80px;border-radius:10px;overflow:hidden}
+.mod .sw svg{width:100%;height:100%;display:block}
+.mod b{display:block;font-size:18px;line-height:1.25}
+.mod span{display:block;font-size:15px;color:var(--soft);line-height:1.35}
+.mod i{font-style:normal;display:inline-block;margin-top:6px;font-size:14px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--bg)}
+.mod i.dn{background:var(--ok);color:var(--bg)}
+.helpbtn{margin-top:16px;width:100%;display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#c62828;color:#fff;font-weight:700;font-size:19px;text-align:start}
+.helpbtn svg{width:34px;height:34px;flex:none}
+.foot{padding:8px 16px 28px;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot button{text-decoration:underline;font-size:14px;color:var(--soft);min-height:44px}
+.fig{background:var(--surf);aspect-ratio:16/10;max-height:42vh;width:100%}
+.fig svg{width:100%;height:100%;display:block}
+.dots{display:flex;gap:6px;justify-content:center;padding:12px 0 0}
+.dots b{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.dots b.on{background:var(--mc,var(--brand))}
+.txt{font-size:21px;line-height:1.55;margin:10px 0 0;flex:1}
+.lis{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border-radius:24px;border:2px solid var(--mc,var(--brand));color:var(--mc,var(--brand));font-weight:700;font-size:17px;margin-top:14px}
+.lis svg{width:24px;height:24px}
+.lis.on{background:var(--mc,var(--brand));color:#fff}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:14px 16px 22px;margin-top:auto;position:sticky;bottom:0;background:var(--bg)}
+.btn{height:56px;border-radius:28px;font-weight:700;font-size:18px;background:var(--mc,var(--brand));color:#fff;padding:0 16px}
+.btn.g{background:var(--surf);color:var(--ink)}
+.btn:disabled{opacity:.4}
+.qn{font-size:15px;color:var(--soft);font-weight:600}
+.q{font-size:21px;line-height:1.45;margin:6px 0 12px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px;line-height:1.4;min-height:56px;display:flex;gap:12px;align-items:center}
+.opt em{font-style:normal;flex:none;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--surf);font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.ok em{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt.bad em{background:var(--bad);color:var(--bg)}
+.fb{margin-top:14px;margin-bottom:6px;padding:14px 16px;border-radius:14px;background:var(--surf);font-size:18px;line-height:1.5}
+.fb b{display:block;font-size:20px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.res{text-align:center;padding:26px 16px 8px}
+.res svg{width:180px;height:180px}
+.res h2{font-size:30px;margin:10px 0 6px}
+.res p{font-size:19px;margin:0 auto;max-width:28em}
+.stack{display:grid;gap:10px;padding:18px 16px 26px}
+.lang{display:grid;gap:14px;padding:6px 16px 30px}
+.lang button{height:76px;border-radius:18px;background:var(--surf);font-size:28px;font-weight:700;position:relative}
+.lang button::after{content:"";position:absolute;inset:6px;border:2px dashed var(--line);border-radius:13px}
+.prompt{padding:18px 16px 8px;font-size:18px;line-height:1.5;color:var(--soft)}
+.card{background:var(--surf);border-radius:16px;padding:18px 16px;margin:16px}
+.card p{margin:8px 0 0}
+label{display:block;font-size:16px;font-weight:600;margin-top:16px}
+input{width:100%;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:18px;margin-top:6px}
+.hl{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--surf);text-decoration:none;color:inherit}
+.hrow .n{font-size:28px;font-weight:800;color:var(--bg);background:#c62828;border-radius:12px;min-width:86px;text-align:center;padding:8px 6px;white-space:nowrap}
+.hrow b{display:block;font-size:18px;line-height:1.3}
+.hrow span{display:block;font-size:15px;color:var(--soft);line-height:1.35}
+.hrow.hw{background:color-mix(in srgb,var(--brand) 12%,var(--bg));border:2px solid var(--brand)}
+.hrow.hw .n{background:var(--brand);font-size:20px;min-width:120px}
+.hrow .n{font-variant-numeric:tabular-nums}
+.ll{display:grid;gap:8px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border-radius:14px;background:var(--surf);color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.lrow span{color:var(--brand);font-size:20px}
+.pof{grid-column:1/-1;text-align:center;font-size:15px;color:var(--soft)}
+.pof a{color:var(--brand);font-weight:700}
+.note{font-size:16px;color:var(--soft);margin:14px 2px 0}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 16px 30px;border-top:2px dashed var(--line);margin-top:4px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pc small{font-size:13px;color:var(--soft);line-height:1.25;min-height:2.5em;display:flex;align-items:flex-end}
+.pc img{max-width:100%;height:44px;object-fit:contain;background:#fff;border-radius:8px;padding:4px 6px}
+.pc b{font-size:15px;line-height:1.25;min-height:44px;display:flex;align-items:center}
+.foot{padding-bottom:4px}
+.sbtn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sbtn button{height:60px;border-radius:14px;border:2px solid var(--line);font-size:22px;font-weight:700;background:var(--bg)}
+.sbtn button.on,.opt.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--bg))}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-top:6px}
+.opt.dk{border-style:dashed;color:var(--soft)}
+.cmp{display:flex;justify-content:center;gap:28px;margin:18px 0 0}
+.cmp div{text-align:center}.cmp b{display:block;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}.cmp span{font-size:16px;color:var(--soft)}
+.endbtn{width:100%;margin:0 0 16px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--brand);color:#fff;font-weight:700;font-size:19px;text-align:start}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:16px;max-width:min(92vw,480px);z-index:20;display:none}
+.toast.on{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+textarea{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.row .btn{height:48px;font-size:16px}
+@media(prefers-reduced-motion:no-preference){.fig svg{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>// CyberSafeLanka content: English (en), Sinhala (si), Tamil (ta).
+// Sinhala and Tamil are DRAFT translations - have native speakers review before the pilot.
+window.CONTENT = {
+ui: {
+ en: {
+  lang:"English", appSub:"Your phone, your money, your safety", chooseLang:"Choose your language",
+  consentTitle:"About this pilot", consentBody:"This is a pilot program. Your quiz scores are saved without your name. We do not collect your name or phone number. You can stop at any time.",
+  agree:"I agree, share my scores", noShare:"Continue without sharing", code:"Participant code (if you have one)",
+  modules:"Lessons", min:"min", listen:"Listen", stop:"Stop", next:"Next", back:"Back",
+  startQuiz:"Check what you know", correct:"Correct!", wrong:"Not quite.", score:"Your score", retry:"Try again",
+  home:"Home", help:"Get help", helpTitle:"Need help? Call for free advice", quickExit:"Quick exit",
+  noVoice:"This phone has no voice for this language yet. Please read the text.", done:"Done", finish:"Finish",
+  question:"Question", of:"of", call:"Call", helpNote:"Save proof (screenshots) before you block or delete.",
+  learnMore:"Learn more from Hithawathi", readMore:"Read more in the Hithawathi booklet", needsNet:"Needs internet", partOf:"Part of the Hithawathi programme",
+  changeLang:"Language", best:"Best", notStarted:"Not started", great:"Great work! Share what you learned with a friend.", ok:"Good try. Read the lesson again and retry."
+ },
+ si: {
+  lang:"සිංහල", appSub:"ඔබේ දුරකථනය, ඔබේ මුදල්, ඔබේ ආරක්ෂාව", chooseLang:"භාෂාව තෝරන්න",
+  consentTitle:"මෙම වැඩසටහන ගැන", consentBody:"මෙය අත්හදා බැලීමේ වැඩසටහනකි. ඔබේ ප්‍රශ්න ලකුණු ඔබේ නම නොමැතිව සුරැකේ. ඔබේ නම හෝ දුරකථන අංකය අපි එකතු කරන්නේ නැහැ. ඕනෑම වේලාවක නැවැත්විය හැකියි.",
+  agree:"මම එකඟයි, ලකුණු බෙදාගන්න", noShare:"ලකුණු බෙදා නොගෙන ඉදිරියට", code:"සහභාගිකරු කේතය (තිබේ නම්)",
+  modules:"පාඩම්", min:"මිනි.", listen:"අහන්න", stop:"නවත්වන්න", next:"ඊළඟ", back:"ආපසු",
+  startQuiz:"ඔබේ දැනුම පරීක්ෂා කරන්න", correct:"හරි!", wrong:"එය හරි නැහැ.", score:"ඔබේ ලකුණු", retry:"නැවත උත්සාහ කරන්න",
+  home:"මුල් පිටුව", help:"උදව්", helpTitle:"උදව් අවශ්‍යද? උපදෙස් සඳහා අමතන්න", quickExit:"ඉක්මනින් පිටවන්න",
+  noVoice:"මෙම දුරකථනයේ තවම සිංහල හඬක් නැහැ. කරුණාකර කියවන්න.", done:"අවසන්", finish:"අවසන් කරන්න",
+  question:"ප්‍රශ්නය", of:"/", call:"අමතන්න", helpNote:"අවහිර කිරීමට හෝ මැකීමට පෙර සාක්ෂි (තිර රූ) සුරකින්න.",
+  learnMore:"හිතවතී වෙතින් තවත් ඉගෙන ගන්න", readMore:"හිතවතී පොත් පිංචෙන් තවත් කියවන්න", needsNet:"අන්තර්ජාලය අවශ්‍යයි", partOf:"හිතවතී වැඩසටහනේ කොටසක්",
+  changeLang:"භාෂාව", best:"හොඳම", notStarted:"තවම ආරම්භ කර නැත", great:"ඉතා හොඳයි! ඔබ ඉගෙන ගත් දේ යාළුවෙකුට කියන්න.", ok:"හොඳ උත්සාහයක්. පාඩම නැවත කියවා උත්සාහ කරන්න."
+ },
+ ta: {
+  lang:"தமிழ்", appSub:"உங்கள் தொலைபேசி, உங்கள் பணம், உங்கள் பாதுகாப்பு", chooseLang:"மொழியைத் தேர்ந்தெடுக்கவும்",
+  consentTitle:"இந்தத் திட்டம் பற்றி", consentBody:"இது ஒரு சோதனைத் திட்டம். உங்கள் வினாடி வினா மதிப்பெண்கள் உங்கள் பெயர் இல்லாமல் சேமிக்கப்படும். உங்கள் பெயரையோ தொலைபேசி எண்ணையோ நாங்கள் சேகரிப்பதில்லை. எப்போது வேண்டுமானாலும் நிறுத்தலாம்.",
+  agree:"ஒப்புக்கொள்கிறேன், மதிப்பெண்களைப் பகிரவும்", noShare:"பகிராமல் தொடரவும்", code:"பங்கேற்பாளர் குறியீடு (இருந்தால்)",
+  modules:"பாடங்கள்", min:"நிமி.", listen:"கேளுங்கள்", stop:"நிறுத்து", next:"அடுத்து", back:"பின்",
+  startQuiz:"உங்கள் அறிவைச் சோதியுங்கள்", correct:"சரி!", wrong:"இது சரியல்ல.", score:"உங்கள் மதிப்பெண்", retry:"மீண்டும் முயற்சி",
+  home:"முகப்பு", help:"உதவி", helpTitle:"உதவி வேண்டுமா? ஆலோசனைக்கு அழையுங்கள்", quickExit:"விரைவாக வெளியேறு",
+  noVoice:"இந்தத் தொலைபேசியில் இன்னும் தமிழ் குரல் இல்லை. தயவுசெய்து படியுங்கள்.", done:"முடிந்தது", finish:"முடிக்கவும்",
+  question:"கேள்வி", of:"/", call:"அழை", helpNote:"தடுக்கும் அல்லது நீக்கும் முன் ஆதாரத்தை (திரைப்பிடிப்புகள்) சேமியுங்கள்.",
+  learnMore:"ஹிதவதியிடமிருந்து மேலும் அறிக", readMore:"ஹிதவதி கையேட்டில் மேலும் படியுங்கள்", needsNet:"இணையம் தேவை", partOf:"ஹிதவதி திட்டத்தின் ஒரு பகுதி",
+  changeLang:"மொழி", best:"சிறந்தது", notStarted:"இன்னும் தொடங்கவில்லை", great:"மிக நன்று! கற்றதை ஒரு தோழியுடன் பகிருங்கள்.", ok:"நல்ல முயற்சி. பாடத்தை மீண்டும் படித்து முயற்சியுங்கள்."
+ }
+},
+help: [
+ {num:"011 421 6062", tel:"0114216062", hi:1, en:["Hithawathi helpdesk","Fake profiles, hacked accounts, harassment, photo removal. Sinhala, Tamil, English. Weekdays 8.30–5, Sat 8.30–12.30"], si:["හිතවතී උපකාරක සේවාව","ව්‍යාජ ගිණුම්, හැක් වූ ගිණුම්, හිරිහැර, ඡායාරූප ඉවත් කිරීම. සිංහල, දෙමළ, ඉංග්‍රීසි. සතියේ දින 8.30–5, සෙනසුරාදා 8.30–12.30"], ta:["ஹிதவதி உதவி மையம்","போலிக் கணக்குகள், ஹேக் செய்யப்பட்ட கணக்குகள், துன்புறுத்தல், படங்களை அகற்றுதல். சிங்களம், தமிழ், ஆங்கிலம். வார நாட்கள் 8.30–5, சனி 8.30–12.30"]},
+ {num:"077 771 1199", href:"https://wa.me/94777711199", hi:1, en:["Hithawathi on WhatsApp / Viber","Send a message and your screenshots"], si:["හිතවතී WhatsApp / Viber","පණිවිඩයක් සහ ඔබේ තිර රූ යවන්න"], ta:["ஹிதவதி WhatsApp / Viber","செய்தியும் உங்கள் திரைப்பிடிப்புகளும் அனுப்புங்கள்"]},
+ {num:"1938", en:["Women's Helpline","24 hours · Sinhala, Tamil, English · toll-free"], si:["කාන්තා උපකාරක සේවාව","පැය 24 · සිංහල, දෙමළ, ඉංග්‍රීසි · නොමිලේ"], ta:["பெண்கள் உதவி எண்","24 மணி நேரம் · சிங்களம், தமிழ், ஆங்கிலம் · கட்டணமில்லை"]},
+ {num:"101", en:["Sri Lanka CERT","Hacked accounts, online scams, fake profiles"], si:["ශ්‍රී ලංකා CERT","හැක් වූ ගිණුම්, ඔන්ලයින් වංචා, ව්‍යාජ ගිණුම්"], ta:["இலங்கை CERT","ஹேக் செய்யப்பட்ட கணக்குகள், இணைய மோசடிகள், போலிக் கணக்குகள்"]},
+ {num:"109", en:["Police Women and Children's Bureau","Abuse of women and children"], si:["පොලිස් ළමා හා කාන්තා කාර්යාංශය","කාන්තාවන්ට සහ ළමයින්ට එරෙහි අපයෝජන"], ta:["பொலிஸ் சிறுவர், பெண்கள் பணியகம்","பெண்கள், சிறுவர் மீதான துஷ்பிரயோகம்"]},
+ {num:"119", en:["Police emergency","If you are in danger now"], si:["පොලිස් හදිසි ඇමතුම","ඔබ දැන් අනතුරේ නම්"], ta:["பொலிஸ் அவசர அழைப்பு","நீங்கள் இப்போது ஆபத்தில் இருந்தால்"]},
+ {num:"1929", en:["Child Protection (NCPA)","If the person is under 18"], si:["ළමා ආරක්ෂණ අධිකාරිය","වයස අවුරුදු 18ට අඩු නම්"], ta:["சிறுவர் பாதுகாப்பு அதிகாரசபை","18 வயதுக்குக் குறைவானவர் என்றால்"]},
+ {num:"1989", en:["SLBFE hotline","Check a foreign job agency before you pay"], si:["SLBFE ක්ෂණික ඇමතුම","ගෙවීමට පෙර විදේශ රැකියා ආයතනය පරීක්ෂා කරන්න"], ta:["SLBFE அவசர எண்","பணம் செலுத்தும் முன் வெளிநாட்டு வேலை முகவரைச் சரிபாருங்கள்"]}
+],
+// Hithawathi programme resources (Foundation.LK). Booklet has its own page per language.
+learn: [
+ {href:{en:"https://www.hithawathi.lk/cyber-security-booklet/", si:"https://www.hithawathi.lk/si/cyber-security-booklet-si/", ta:"https://www.hithawathi.lk/ta/cyber-security-booklet-ta/"}, en:"Cyber Security booklet", si:"සයිබර් සුරැකුම පොත් පිංච", ta:"சைபர் பாதுகாப்பு கையேடு"},
+ {href:"https://www.hithawathi.lk/help-centre/knowledge-base/", en:"Knowledge base", si:"දැනුම් පදනම", ta:"அறிவுத் தளம்"},
+ {href:"https://www.hithawathi.lk/help-centre/social-media/", en:"Social media guide", si:"සමාජ මාධ්‍ය මාර්ගෝපදේශය", ta:"சமூக ஊடக வழிகாட்டி"},
+ {href:"https://www.hithawathi.lk/help-centre/security-alerts/", en:"Security alerts", si:"ආරක්ෂක අනතුරු ඇඟවීම්", ta:"பாதுகாப்பு எச்சரிக்கைகள்"},
+ {href:"https://www.hithawathi.lk/teens-hub/", en:"Teens Hub", si:"Teens Hub", ta:"Teens Hub"},
+ {href:"https://www.hithawathi.lk/help-centre/videos/", en:"Videos", si:"වීඩියෝ", ta:"காணொளிகள்"},
+ {href:"https://www.hithawathi.lk/how-to-get-help/", en:"How to get help", si:"උදව් ලබාගන්නේ කෙසේද", ta:"உதவி பெறுவது எப்படி"}
+],
+modules: [
+{ id:"m1", color:"#c2185b", pics:["call","otp","nokey","link","stop"],
+ en:{ title:"Scam calls, SMS and OTP", sub:"Fake calls, links and secret codes",
+  cards:[
+   "A call says you won a prize, or your bank account is blocked. The caller sounds kind, but in a hurry.",
+   "An OTP is a one-time secret number sent to your phone by SMS. It is like the key to your money.",
+   "Never share an OTP or PIN. Not with the bank, the police, the phone company or a friend. Real staff never ask for it.",
+   "Do not tap links in surprise SMS (parcel, lottery, \"update KYC\"). Hang up, then call the number on your card or the official office.",
+   "Stop. Hang up. Check. Tell someone you trust. Report it to Sri Lanka CERT on 101, or ask Hithawathi for help on 011 421 6062."],
+  quiz:[
+   {q:"Someone calls: \"I am from your bank. Tell me the code we just sent so we can protect your account.\" What do you do?", o:["Tell them the code","Hang up and call the bank number on your card","Send the code by SMS instead"], a:1, e:"Banks never ask for your OTP. Saying the code is like handing over the key to your money."},
+   {q:"An SMS says: \"Your parcel is waiting. Pay Rs. 150 here: bit.ly/…\" You did not order anything.", o:["Tap and pay, it is a small amount","Do not tap. Delete it","Reply and ask who sent it"], a:1, e:"The small fee is a trick to steal your card details. Replying tells them your number is active."},
+   {q:"Who can you safely share your OTP with?", o:["Bank staff","The police","No one"], a:2, e:"Your OTP is only for you. Anyone who asks for it may be a scammer."}]},
+ si:{ title:"වංචනික ඇමතුම්, SMS සහ OTP", sub:"ව්‍යාජ ඇමතුම්, ලින්ක් සහ රහස් කේත",
+  cards:[
+   "ඔබට ත්‍යාගයක් ලැබුණා, නැත්නම් ඔබේ බැංකු ගිණුම අවහිර කළා කියා ඇමතුමක් එනවා. ඔවුන් කතා කරන්නේ කාරුණිකව, නමුත් ඉක්මන් කරමින්.",
+   "OTP කියන්නේ එක් වරක් පමණක් භාවිත කරන රහස් අංකයයි. එය SMS මගින් ඔබේ දුරකථනයට එනවා. එය ඔබේ මුදල්වලට යතුර වගේ.",
+   "OTP එක හෝ PIN එක කිසිවෙකුට දෙන්න එපා. බැංකුවට, පොලිසියට, දුරකථන සමාගමට, යාළුවෙකුට වුණත්. ඇත්ත සේවකයෝ එය කවදාවත් අහන්නේ නැහැ.",
+   "අනපේක්ෂිත SMS වල ලින්ක් ඔබන්න එපා (පාර්සල්, ලොතරැයි, \"KYC යාවත්කාලීන කරන්න\"). ඇමතුම විසන්ධි කර, ඔබේ කාඩ්පතේ ඇති අංකයට හෝ නිල කාර්යාලයට අමතන්න.",
+   "නවතින්න. විසන්ධි කරන්න. පරීක්ෂා කරන්න. විශ්වාසවන්ත කෙනෙකුට කියන්න. ශ්‍රී ලංකා CERT ආයතනයට 101 අමතා වාර්තා කරන්න, නැත්නම් 011 421 6062 අමතා හිතවතී වෙතින් උදව් ඉල්ලන්න."],
+  quiz:[
+   {q:"කෙනෙක් අමතා කියනවා: \"මම ඔබේ බැංකුවෙන්. ඔබේ ගිණුම ආරක්ෂා කරන්න අපි දැන් එවපු කේතය කියන්න.\" ඔබ මොකද කරන්නේ?", o:["කේතය කියනවා","ඇමතුම විසන්ධි කර කාඩ්පතේ ඇති බැංකු අංකයට අමතනවා","කේතය SMS එකකින් යවනවා"], a:1, e:"බැංකුව කවදාවත් OTP අහන්නේ නැහැ. කේතය කීම ඔබේ මුදල්වල යතුර දෙනවා වගේ."},
+   {q:"SMS එකක්: \"ඔබේ පාර්සලය බලාපොරොත්තුවෙන්. රු. 150 මෙතනින් ගෙවන්න: bit.ly/…\" ඔබ කිසිවක් ඇණවුම් කළේ නැහැ.", o:["ලින්ක් එක ඔබා ගෙවනවා, පොඩි මුදලක් නේ","ලින්ක් එක නොඔබා මකා දමනවා","කවුද යැව්වේ කියා පිළිතුරු යවනවා"], a:1, e:"කුඩා ගෙවීමක් ඉල්ලන්නේ ඔබේ කාඩ්පත් තොරතුරු සොරා ගන්නයි. පිළිතුරු යැවීමෙන් ඔබේ අංකය සක්‍රීය බව ඔවුන් දැනගන්නවා."},
+   {q:"ඔබේ OTP එක ආරක්ෂිතව දිය හැක්කේ කාටද?", o:["බැංකු සේවකයෙකුට","පොලිසියට","කිසිවෙකුටත් නැහැ"], a:2, e:"OTP එක ඔබට පමණයි. එය අහන ඕනෑම කෙනෙක් වංචාකරුවෙක් විය හැකියි."}]},
+ ta:{ title:"மோசடி அழைப்புகள், SMS மற்றும் OTP", sub:"போலி அழைப்புகள், இணைப்புகள், இரகசியக் குறியீடுகள்",
+  cards:[
+   "உங்களுக்குப் பரிசு கிடைத்துள்ளது அல்லது உங்கள் வங்கிக் கணக்கு முடக்கப்பட்டுள்ளது என்று ஒரு அழைப்பு வருகிறது. அவர்கள் அன்பாக, ஆனால் அவசரமாகப் பேசுவார்கள்.",
+   "OTP என்பது ஒருமுறை மட்டும் பயன்படும் இரகசிய எண். அது SMS மூலம் உங்கள் தொலைபேசிக்கு வரும். அது உங்கள் பணத்தின் சாவி போன்றது.",
+   "OTP அல்லது PIN-ஐ யாருக்கும் சொல்லாதீர்கள். வங்கி, பொலிஸ், தொலைபேசி நிறுவனம், நண்பர் யாராக இருந்தாலும். உண்மையான ஊழியர்கள் அதை ஒருபோதும் கேட்க மாட்டார்கள்.",
+   "எதிர்பாராத SMS-இல் உள்ள இணைப்புகளைத் தொடாதீர்கள் (பார்சல், லொத்தர், \"KYC புதுப்பிக்கவும்\"). அழைப்பைத் துண்டித்து, உங்கள் அட்டையில் உள்ள எண்ணுக்கு அல்லது அதிகாரபூர்வ அலுவலகத்துக்கு அழையுங்கள்.",
+   "நில்லுங்கள். துண்டியுங்கள். சரிபாருங்கள். நம்பிக்கையான ஒருவரிடம் சொல்லுங்கள். இலங்கை CERT-க்கு 101 அழைத்து முறையிடுங்கள், அல்லது 011 421 6062 அழைத்து ஹிதவதியிடம் உதவி கேளுங்கள்."],
+  quiz:[
+   {q:"ஒருவர் அழைத்து: \"நான் உங்கள் வங்கியிலிருந்து. உங்கள் கணக்கைப் பாதுகாக்க இப்போது அனுப்பிய குறியீட்டைச் சொல்லுங்கள்.\" நீங்கள் என்ன செய்வீர்கள்?", o:["குறியீட்டைச் சொல்வேன்","அழைப்பைத் துண்டித்து, அட்டையில் உள்ள வங்கி எண்ணுக்கு அழைப்பேன்","குறியீட்டை SMS மூலம் அனுப்புவேன்"], a:1, e:"வங்கி ஒருபோதும் OTP கேட்காது. குறியீட்டைச் சொல்வது உங்கள் பணத்தின் சாவியைக் கொடுப்பது போன்றது."},
+   {q:"SMS: \"உங்கள் பார்சல் காத்திருக்கிறது. ரூ. 150 இங்கே செலுத்துங்கள்: bit.ly/…\" நீங்கள் எதுவும் ஆர்டர் செய்யவில்லை.", o:["இணைப்பைத் தொட்டுச் செலுத்துவேன், சிறிய தொகைதானே","இணைப்பைத் தொடாமல் நீக்குவேன்","யார் அனுப்பியது என்று பதில் அனுப்புவேன்"], a:1, e:"சிறிய கட்டணம் கேட்பது உங்கள் அட்டை விவரங்களைத் திருடவே. பதில் அனுப்பினால் உங்கள் எண் செயலில் உள்ளது என அவர்களுக்குத் தெரியும்."},
+   {q:"உங்கள் OTP-ஐ யாருக்குப் பாதுகாப்பாகச் சொல்லலாம்?", o:["வங்கி ஊழியருக்கு","பொலிஸுக்கு","யாருக்கும் இல்லை"], a:2, e:"OTP உங்களுக்கு மட்டுமே. அதைக் கேட்கும் எவரும் மோசடியாளராக இருக்கலாம்."}]}
+},
+{ id:"m2", color:"#00796b", pics:["wallet","pin","fakesms","lock","atm"],
+ en:{ title:"Mobile money and banking", sub:"Keep your pay and PIN safe",
+  cards:[
+   "eZ Cash, mCash, bank apps and cards make it easy to send your pay home. A few habits keep that money safe.",
+   "Your PIN is only for you. Choose one that is not your birthday or 1234. Cover the keypad with your hand when you type it.",
+   "Fake \"money received\" SMS: a scammer sends a fake message, then asks you to \"send back\" the extra money. Always check your real balance first.",
+   "Lock your phone with a PIN or pattern. If your phone or SIM is lost, call your mobile company and your bank at once to block it.",
+   "Never let anyone \"help\" you by holding your phone or card at the ATM or in a shop."],
+  quiz:[
+   {q:"A message says Rs. 5,000 was sent to you by mistake. A caller asks you to send it back. What do you do first?", o:["Send it back quickly","Check your real balance in the app or with the provider","Give your PIN so they can reverse it"], a:1, e:"Often no money arrived at all and the SMS is fake. Check your real balance, and call the provider if needed."},
+   {q:"Which PIN is safest?", o:["1234","Your birth year","A number only you know, not linked to you"], a:2, e:"1234 and birth years are easy to guess."},
+   {q:"Your phone is stolen on the bus. What should you do first?", o:["Wait a few days","Call your mobile company and bank to block the SIM and accounts","Post about it on Facebook"], a:1, e:"Blocking quickly stops a thief from getting your OTPs and your money."}]},
+ si:{ title:"ජංගම මුදල් සහ බැංකු ආරක්ෂාව", sub:"ඔබේ පඩිය සහ PIN එක ආරක්ෂා කරන්න",
+  cards:[
+   "eZ Cash, mCash, බැංකු ඇප් සහ කාඩ්පත් නිසා ඔබේ පඩිය ගෙදරට යැවීම පහසුයි. පුරුදු කිහිපයකින් ඒ මුදල් ආරක්ෂා කරගන්න.",
+   "ඔබේ PIN එක ඔබට පමණයි. ඔබේ උපන්දිනය හෝ 1234 නොවන අංකයක් තෝරන්න. ටයිප් කරන විට යතුරු පුවරුව අතින් වසා ගන්න.",
+   "ව්‍යාජ \"මුදල් ලැබුණා\" SMS: වංචාකරුවෙක් ව්‍යාජ පණිවිඩයක් එවා, වැඩිපුර ආපු මුදල \"ආපසු යවන්න\" කියනවා. මුලින්ම ඔබේ ඇත්ත ශේෂය පරීක්ෂා කරන්න.",
+   "ඔබේ දුරකථනය PIN එකකින් හෝ රටාවකින් අගුළු දමන්න. දුරකථනය හෝ SIM එක නැති වුණොත්, වහාම දුරකථන සමාගමට සහ බැංකුවට අමතා අවහිර කරන්න.",
+   "ATM එකේදී හෝ කඩේදී \"උදව් කරනවා\" කියා ඔබේ දුරකථනය හෝ කාඩ්පත අල්ලන්න කිසිවෙකුට ඉඩ දෙන්න එපා."],
+  quiz:[
+   {q:"වැරදීමකින් ඔබට රු. 5,000ක් එව්වා කියා පණිවිඩයක් එනවා. කෙනෙක් අමතා එය ආපසු යවන්න කියනවා. මුලින්ම ඔබ මොකද කරන්නේ?", o:["ඉක්මනින් ආපසු යවනවා","ඇප් එකෙන් හෝ සේවා සපයන්නාගෙන් ඇත්ත ශේෂය පරීක්ෂා කරනවා","එය ආපසු හරවන්න PIN එක දෙනවා"], a:1, e:"බොහෝ විට මුදල් කිසිවක් ඇවිත් නැහැ. SMS එක ව්‍යාජයි. ඇත්ත ශේෂය බලන්න, අවශ්‍ය නම් සේවා සපයන්නාට අමතන්න."},
+   {q:"වඩාත්ම ආරක්ෂිත PIN එක කුමක්ද?", o:["1234","ඔබේ උපන් වර්ෂය","ඔබ පමණක් දන්නා, ඔබට සම්බන්ධ නැති අංකයක්"], a:2, e:"1234 සහ උපන් වර්ෂය අනුමාන කිරීම පහසුයි."},
+   {q:"බස් එකේදී ඔබේ දුරකථනය සොරකම් කළා. මුලින්ම කළ යුත්තේ කුමක්ද?", o:["දින කිහිපයක් බලා සිටිනවා","දුරකථන සමාගමට සහ බැංකුවට අමතා SIM එක සහ ගිණුම් අවහිර කරනවා","ඒ ගැන Facebook එකේ පෝස්ට් කරනවා"], a:1, e:"ඉක්මනින් අවහිර කළොත් සොරාට ඔබේ OTP සහ මුදල් ලබාගත නොහැකියි."}]},
+ ta:{ title:"மொபைல் பணம் மற்றும் வங்கிப் பாதுகாப்பு", sub:"உங்கள் சம்பளத்தையும் PIN-ஐயும் பாதுகாருங்கள்",
+  cards:[
+   "eZ Cash, mCash, வங்கி ஆப்கள் மற்றும் அட்டைகள் மூலம் உங்கள் சம்பளத்தை வீட்டுக்கு அனுப்புவது எளிது. சில பழக்கங்கள் அந்தப் பணத்தைப் பாதுகாக்கும்.",
+   "உங்கள் PIN உங்களுக்கு மட்டுமே. உங்கள் பிறந்தநாள் அல்லது 1234 அல்லாத எண்ணைத் தேர்ந்தெடுங்கள். தட்டச்சு செய்யும்போது விசைப்பலகையைக் கையால் மறையுங்கள்.",
+   "போலி \"பணம் கிடைத்தது\" SMS: மோசடியாளர் போலிச் செய்தி அனுப்பி, அதிகமாக வந்த பணத்தை \"திருப்பி அனுப்புங்கள்\" என்பார். முதலில் உங்கள் உண்மையான இருப்பைச் சரிபாருங்கள்.",
+   "உங்கள் தொலைபேசியை PIN அல்லது வடிவத்தால் பூட்டுங்கள். தொலைபேசி அல்லது SIM தொலைந்தால், உடனே தொலைபேசி நிறுவனத்தையும் வங்கியையும் அழைத்து முடக்குங்கள்.",
+   "ATM அல்லது கடையில் \"உதவுகிறேன்\" என்று உங்கள் தொலைபேசியையோ அட்டையையோ யாரும் பிடிக்க விடாதீர்கள்."],
+  quiz:[
+   {q:"தவறுதலாக ரூ. 5,000 உங்களுக்கு அனுப்பப்பட்டது என்று செய்தி வருகிறது. ஒருவர் அழைத்துத் திருப்பி அனுப்பச் சொல்கிறார். முதலில் என்ன செய்வீர்கள்?", o:["உடனே திருப்பி அனுப்புவேன்","ஆப் அல்லது சேவை வழங்குநரிடம் உண்மையான இருப்பைச் சரிபார்ப்பேன்","திருப்புவதற்கு PIN-ஐக் கொடுப்பேன்"], a:1, e:"பெரும்பாலும் பணம் எதுவும் வரவில்லை. SMS போலியானது. உண்மையான இருப்பைப் பாருங்கள், தேவைப்பட்டால் சேவை வழங்குநரை அழையுங்கள்."},
+   {q:"எந்த PIN மிகவும் பாதுகாப்பானது?", o:["1234","உங்கள் பிறந்த ஆண்டு","உங்களுக்கு மட்டும் தெரிந்த, உங்களுடன் தொடர்பில்லாத எண்"], a:2, e:"1234 மற்றும் பிறந்த ஆண்டை எளிதில் ஊகிக்கலாம்."},
+   {q:"பஸ்ஸில் உங்கள் தொலைபேசி திருடப்பட்டது. முதலில் என்ன செய்ய வேண்டும்?", o:["சில நாட்கள் காத்திருப்பேன்","தொலைபேசி நிறுவனத்தையும் வங்கியையும் அழைத்து SIM மற்றும் கணக்குகளை முடக்குவேன்","அதைப் பற்றி Facebook-இல் பதிவிடுவேன்"], a:1, e:"விரைவாக முடக்கினால் திருடனால் உங்கள் OTP-ஐயும் பணத்தையும் பெற முடியாது."}]}
+},
+{ id:"m3", color:"#5e35b1", pics:["privacy","photo","shield","report","friends"],
+ en:{ title:"Privacy, image abuse and harassment", sub:"Your photos, your choice",
+  cards:[
+   "Your photos and details belong to you. In Facebook, TikTok and WhatsApp settings, choose that only people you know can see your posts and profile photo.",
+   "Think before you send private photos, even to someone you trust. Once sent, you cannot control where they go.",
+   "If someone threatens to share your photos, or asks for money or more photos: it is not your fault. Do not pay. Do not send more. Save screenshots, then block them.",
+   "Harassment through messages or fake profiles is a crime. Save the proof and report it. Hithawathi can help remove fake profiles and photos: call 011 421 6062 or WhatsApp 077 771 1199. The 1938 Women's Helpline is open 24 hours.",
+   "Help a friend: listen, do not blame her, and help her report."],
+  quiz:[
+   {q:"A man you met online says he will share your photo unless you send money. What do you do?", o:["Pay him so it stops","Do not pay. Save screenshots, block him and report to 1938 or 101","Delete everything and tell no one"], a:1, e:"Paying usually leads to more demands. Proof makes it easier to get help. This is not your fault."},
+   {q:"The best setting for who can see your WhatsApp profile photo is:", o:["Everyone","My contacts","It does not matter"], a:1, e:"Strangers can take your photo and misuse it."},
+   {q:"A friend's photo is being shared in a group chat. What helps her most?", o:["Forward it to warn others","Tell her it is her fault","Support her, do not share it, and help her report"], a:2, e:"Forwarding spreads the harm. Support and reporting protect her."}]},
+ si:{ title:"පෞද්ගලිකත්වය, ඡායාරූප අපයෝජනය සහ හිරිහැර", sub:"ඔබේ ඡායාරූප, ඔබේ තේරීම",
+  cards:[
+   "ඔබේ ඡායාරූප සහ තොරතුරු ඔබේමයි. Facebook, TikTok සහ WhatsApp සැකසුම් වලින්, ඔබ දන්නා අයට පමණක් ඔබේ පෝස්ට් සහ ප්‍රොෆයිල් පින්තූරය පෙනෙන්න සලස්වන්න.",
+   "පෞද්ගලික ඡායාරූප යැවීමට පෙර හොඳින් සිතන්න, ඔබ විශ්වාස කරන කෙනෙකුට වුණත්. යැව්වාට පස්සේ ඒවා යන තැන ඔබට පාලනය කළ නොහැකියි.",
+   "කෙනෙක් ඔබේ ඡායාරූප බෙදා හරිනවා කියා තර්ජනය කරනවා නම්, මුදල් හෝ තවත් ඡායාරූප ඉල්ලනවා නම්: එය ඔබේ වරදක් නොවේ. මුදල් දෙන්න එපා. තවත් යවන්න එපා. තිර රූ (screenshots) සුරකින්න, පසුව ඔවුන්ව අවහිර කරන්න.",
+   "පණිවිඩ හෝ ව්‍යාජ ගිණුම් මගින් හිරිහැර කිරීම අපරාධයකි. සාක්ෂි සුරැක වාර්තා කරන්න. ව්‍යාජ ගිණුම් සහ ඡායාරූප ඉවත් කරගන්න හිතවතී උදව් කරනවා: 011 421 6062 අමතන්න, නැත්නම් WhatsApp 077 771 1199. 1938 කාන්තා උපකාරක සේවාව පැය 24 විවෘතයි.",
+   "යාළුවෙකුට උදව් කරන්න: සවන් දෙන්න, ඇයට දොස් කියන්න එපා, වාර්තා කරන්න උදව් කරන්න."],
+  quiz:[
+   {q:"ඔන්ලයින් හමුවූ මිනිසෙක් මුදල් නොදුන්නොත් ඔබේ ඡායාරූපය බෙදා හරිනවා කියනවා. ඔබ මොකද කරන්නේ?", o:["එය නවත්වන්න මුදල් දෙනවා","මුදල් නොදී, තිර රූ සුරැක, අවහිර කර 1938 හෝ 101 ට වාර්තා කරනවා","සියල්ල මකා කිසිවෙකුට නොකියා ඉන්නවා"], a:1, e:"මුදල් දුන්නාම බොහෝ විට තවත් ඉල්ලනවා. සාක්ෂි තිබේ නම් උදව් ලබා ගැනීම පහසුයි. මෙය ඔබේ වරදක් නොවේ."},
+   {q:"ඔබේ WhatsApp ප්‍රොෆයිල් පින්තූරය බැලිය හැකි අය සඳහා හොඳම සැකසුම:", o:["සියලු දෙනා (Everyone)","මගේ සම්බන්ධතා (My contacts)","කමක් නැහැ"], a:1, e:"නාඳුනන අයට ඔබේ පින්තූරය ගෙන අනිසි ලෙස භාවිත කළ හැකියි."},
+   {q:"යාළුවෙකුගේ ඡායාරූපයක් චැට් සමූහයක බෙදා හරිනවා. ඇයට වඩාත්ම උදව් වන්නේ කුමක්ද?", o:["අනිත් අයට අනතුරු අඟවන්න එය ෆෝවර්ඩ් කරනවා","එය ඇගේ වරද කියා කියනවා","ඇයට සහාය දී, එය බෙදා නොහැර, වාර්තා කරන්න උදව් කරනවා"], a:2, e:"ෆෝවර්ඩ් කිරීමෙන් හානිය වැඩි වෙනවා. සහාය සහ වාර්තා කිරීම ඇයව ආරක්ෂා කරයි."}]},
+ ta:{ title:"தனியுரிமை, படத் துஷ்பிரயோகம் மற்றும் துன்புறுத்தல்", sub:"உங்கள் படங்கள், உங்கள் விருப்பம்",
+  cards:[
+   "உங்கள் படங்களும் விவரங்களும் உங்களுடையவை. Facebook, TikTok, WhatsApp அமைப்புகளில், உங்களுக்குத் தெரிந்தவர்கள் மட்டும் உங்கள் பதிவுகளையும் சுயவிவரப் படத்தையும் பார்க்கும்படி வையுங்கள்.",
+   "தனிப்பட்ட படங்களை அனுப்பும் முன் யோசியுங்கள், நம்பும் ஒருவருக்கு என்றாலும். அனுப்பிய பின் அவை எங்கே போகும் என்பதைக் கட்டுப்படுத்த முடியாது.",
+   "உங்கள் படங்களைப் பகிர்வேன் என்று ஒருவர் மிரட்டினால், அல்லது பணம் அல்லது மேலும் படங்கள் கேட்டால்: அது உங்கள் தவறு அல்ல. பணம் கொடுக்காதீர்கள். மேலும் அனுப்பாதீர்கள். திரைப்பிடிப்புகளை (screenshots) சேமித்து, பின்னர் அவரைத் தடுங்கள் (block).",
+   "செய்திகள் அல்லது போலிக் கணக்குகள் மூலம் துன்புறுத்துவது குற்றம். ஆதாரத்தைச் சேமித்து முறையிடுங்கள். போலிக் கணக்குகளையும் படங்களையும் அகற்ற ஹிதவதி உதவும்: 011 421 6062 அழையுங்கள், அல்லது WhatsApp 077 771 1199. 1938 பெண்கள் உதவி எண் 24 மணி நேரமும் திறந்திருக்கும்.",
+   "தோழிக்கு உதவுங்கள்: அவள் சொல்வதைக் கேளுங்கள், குற்றம் சாட்டாதீர்கள், முறையிட உதவுங்கள்."],
+  quiz:[
+   {q:"இணையத்தில் சந்தித்த ஒருவர் பணம் தராவிட்டால் உங்கள் படத்தைப் பகிர்வேன் என்கிறார். என்ன செய்வீர்கள்?", o:["நிறுத்துவதற்காகப் பணம் கொடுப்பேன்","பணம் கொடுக்காமல், திரைப்பிடிப்புகளைச் சேமித்து, தடுத்து, 1938 அல்லது 101-க்கு முறையிடுவேன்","எல்லாவற்றையும் நீக்கி யாரிடமும் சொல்ல மாட்டேன்"], a:1, e:"பணம் கொடுத்தால் பெரும்பாலும் மேலும் கேட்பார்கள். ஆதாரம் இருந்தால் உதவி பெறுவது எளிது. இது உங்கள் தவறு அல்ல."},
+   {q:"உங்கள் WhatsApp சுயவிவரப் படத்தை யார் பார்க்கலாம் என்பதற்குச் சிறந்த அமைப்பு:", o:["அனைவரும் (Everyone)","எனது தொடர்புகள் (My contacts)","பரவாயில்லை"], a:1, e:"தெரியாதவர்கள் உங்கள் படத்தை எடுத்துத் தவறாகப் பயன்படுத்தலாம்."},
+   {q:"உங்கள் தோழியின் படம் ஒரு குழு அரட்டையில் பகிரப்படுகிறது. அவளுக்கு எது மிகவும் உதவும்?", o:["மற்றவர்களை எச்சரிக்க அதை forward செய்வேன்","அது அவளுடைய தவறு என்பேன்","அவளுக்கு ஆதரவளித்து, பகிராமல், முறையிட உதவுவேன்"], a:2, e:"Forward செய்வது தீங்கை அதிகரிக்கும். ஆதரவும் முறையீடும் அவளைப் பாதுகாக்கும்."}]}
+},
+{ id:"m4", color:"#d35400", pics:["ad","flags","agency","loan","tasks"],
+ en:{ title:"Fake jobs and overseas offers", sub:"Spot job and loan traps",
+  cards:[
+   "Ads on Facebook, TikTok and WhatsApp promise high-paid jobs abroad, or easy work from home. Many of them are traps.",
+   "Warning signs: you must pay a fee first. \"No experience, big salary.\" They rush you: \"only 2 days left\". They want your passport or bank details.",
+   "Only licensed agencies may charge fees for jobs abroad. Before you pay or hand over your passport, check with the SLBFE by calling 1989.",
+   "Quick loan apps: some charge very high interest and threaten to message all your contacts. Borrow only from banks or lenders you know.",
+   "Online \"tasks\" (liking videos, rating hotels) that pay a little at first, then ask you to deposit money, are a scam."],
+  quiz:[
+   {q:"An agent on Facebook offers you a job in Dubai and asks for Rs. 100,000 today to \"hold your place\".", o:["Pay quickly before it is gone","First call 1989 to check with the SLBFE","Send a copy of your passport to show interest"], a:1, e:"Rushing you and asking for money first are scam signs. Check on 1989 that the agency is licensed and the job is approved."},
+   {q:"A WhatsApp group paid you Rs. 500 for liking videos. Now it asks you to deposit Rs. 10,000 to unlock bigger tasks.", o:["Deposit the money","Stop. It is a scam. Leave the group and report it","Invite your friends to join"], a:1, e:"The first small payment is to win your trust. Deposited money does not come back."},
+   {q:"Which is a warning sign of a fake job?", o:["An interview at the company office","Asking you to pay before you get the job","A written contract"], a:1, e:"Real employers do not ask you to pay to get a job."}]},
+ si:{ title:"ව්‍යාජ රැකියා සහ විදේශ රැකියා යෝජනා", sub:"රැකියා සහ ණය උගුල් හඳුනාගන්න",
+  cards:[
+   "Facebook, TikTok සහ WhatsApp දැන්වීම් විදේශවල ඉහළ වැටුප් රැකියා, නැත්නම් ගෙදර ඉඳන් ලේසි වැඩ පොරොන්දු වෙනවා. ඒවායින් බොහොමයක් උගුල්.",
+   "අනතුරු ලකුණු: මුලින්ම ගාස්තුවක් ගෙවන්න කියනවා. \"පළපුරුද්ද අවශ්‍ය නැහැ, විශාල වැටුප.\" ඉක්මන් කරවනවා: \"දින 2යි ඉතිරි\". ඔබේ ගමන් බලපත්‍රය හෝ බැංකු තොරතුරු ඉල්ලනවා.",
+   "විදේශ රැකියා සඳහා ගාස්තු අය කළ හැක්කේ බලපත්‍රලාභී ආයතනවලට පමණයි. මුදල් ගෙවීමට හෝ ගමන් බලපත්‍රය දීමට පෙර, 1989 අමතා ශ්‍රී ලංකා විදේශ සේවා නියුක්ති කාර්යාංශයෙන් (SLBFE) පරීක්ෂා කරන්න.",
+   "ඉක්මන් ණය ඇප්: සමහරක් ඉතා ඉහළ පොලියක් අය කර, ඔබේ සියලු සම්බන්ධතාවලට පණිවිඩ යවනවා කියා තර්ජනය කරනවා. බැංකුවලින් හෝ ඔබ දන්නා ණය දෙන්නන්ගෙන් පමණක් ණය ගන්න.",
+   "මුලින් පොඩි මුදලක් ගෙවලා, පස්සේ ඔබෙන් මුදල් තැන්පත් කරන්න කියන ඔන්ලයින් \"කාර්යයන්\" (වීඩියෝ ලයික් කිරීම, හෝටල් ඇගයීම) වංචාවකි."],
+  quiz:[
+   {q:"Facebook හි නියෝජිතයෙක් ඔබට ඩුබායි රැකියාවක් පිරිනමා, \"ඔබේ තැන වෙන් කරන්න\" අදම රු. 100,000ක් ඉල්ලනවා.", o:["නැති වෙන්න කලින් ඉක්මනින් ගෙවනවා","මුලින්ම 1989 අමතා SLBFE වෙතින් පරීක්ෂා කරනවා","කැමැත්ත පෙන්වන්න ගමන් බලපත්‍ර පිටපතක් යවනවා"], a:1, e:"ඉක්මන් කරවීම සහ කලින් මුදල් ඉල්ලීම වංචාවක ලකුණු. ආයතනය බලපත්‍රලාභීද, රැකියාව අනුමතද කියා 1989 න් තහවුරු කරගන්න."},
+   {q:"WhatsApp සමූහයක් වීඩියෝ ලයික් කළාට ඔබට රු. 500ක් ගෙව්වා. දැන් ලොකු කාර්යයන් සඳහා රු. 10,000ක් තැන්පත් කරන්න කියනවා.", o:["මුදල් තැන්පත් කරනවා","නවතිනවා. මෙය වංචාවක්. සමූහයෙන් ඉවත් වී වාර්තා කරනවා","යාළුවන්ටත් එකතු වෙන්න කියනවා"], a:1, e:"මුලින් පොඩි මුදලක් දෙන්නේ ඔබේ විශ්වාසය දිනාගන්නයි. තැන්පත් කළ මුදල් ආපසු ලැබෙන්නේ නැහැ."},
+   {q:"ව්‍යාජ රැකියාවක අනතුරු ලකුණක් කුමක්ද?", o:["සමාගම් කාර්යාලයේ සම්මුඛ පරීක්ෂණයක්","රැකියාව ලැබීමට පෙර මුදල් ගෙවන්න කීම","ලිඛිත ගිවිසුමක්"], a:1, e:"ඇත්ත සේවා යෝජකයෝ රැකියාවක් දෙන්න ඔබෙන් මුදල් ඉල්ලන්නේ නැහැ."}]},
+ ta:{ title:"போலி வேலைகள் மற்றும் வெளிநாட்டு வாய்ப்புகள்", sub:"வேலை, கடன் பொறிகளைக் கண்டறியுங்கள்",
+  cards:[
+   "Facebook, TikTok, WhatsApp விளம்பரங்கள் வெளிநாட்டில் அதிக சம்பள வேலை, அல்லது வீட்டிலிருந்து எளிதான வேலை என்று வாக்குறுதி தருகின்றன. அவற்றில் பல பொறிகள்.",
+   "எச்சரிக்கை அறிகுறிகள்: முதலில் கட்டணம் செலுத்தச் சொல்வது. \"அனுபவம் தேவையில்லை, பெரிய சம்பளம்.\" அவசரப்படுத்துவது: \"இன்னும் 2 நாள் மட்டுமே\". உங்கள் கடவுச்சீட்டு அல்லது வங்கி விவரங்களைக் கேட்பது.",
+   "வெளிநாட்டு வேலைக்குக் கட்டணம் வசூலிக்க உரிமம் பெற்ற நிறுவனங்களுக்கு மட்டுமே அனுமதி உண்டு. பணம் செலுத்தும் முன் அல்லது கடவுச்சீட்டைக் கொடுக்கும் முன், 1989 அழைத்து இலங்கை வெளிநாட்டு வேலைவாய்ப்புப் பணியகத்திடம் (SLBFE) சரிபாருங்கள்.",
+   "விரைவுக் கடன் ஆப்கள்: சில மிக அதிக வட்டி வசூலித்து, உங்கள் தொடர்புகள் அனைவருக்கும் செய்தி அனுப்புவோம் என்று மிரட்டுகின்றன. வங்கிகள் அல்லது தெரிந்த கடன் வழங்குநர்களிடம் மட்டும் கடன் வாங்குங்கள்.",
+   "முதலில் சிறிது பணம் தந்து, பின்னர் உங்களிடம் பணம் வைப்புச் செய்யச் சொல்லும் இணைய \"பணிகள்\" (வீடியோக்களை like செய்வது, ஹோட்டல்களை மதிப்பிடுவது) மோசடி."],
+  quiz:[
+   {q:"Facebook-இல் ஒரு முகவர் துபாய் வேலை தருவதாகச் சொல்லி, \"உங்கள் இடத்தை உறுதிசெய்ய\" இன்றே ரூ. 100,000 கேட்கிறார்.", o:["வாய்ப்பு போகும் முன் விரைவாகச் செலுத்துவேன்","முதலில் 1989 அழைத்து SLBFE-இடம் சரிபார்ப்பேன்","ஆர்வத்தைக் காட்டக் கடவுச்சீட்டுப் பிரதியை அனுப்புவேன்"], a:1, e:"அவசரப்படுத்துவதும் முன்பணம் கேட்பதும் மோசடியின் அறிகுறிகள். நிறுவனம் உரிமம் பெற்றதா, வேலை அங்கீகரிக்கப்பட்டதா என 1989-இல் உறுதிசெய்யுங்கள்."},
+   {q:"ஒரு WhatsApp குழு வீடியோக்களை like செய்ததற்கு ரூ. 500 தந்தது. இப்போது பெரிய பணிகளுக்கு ரூ. 10,000 வைப்புச் செய்யச் சொல்கிறது.", o:["பணத்தை வைப்புச் செய்வேன்","நிறுத்துவேன். இது மோசடி. குழுவிலிருந்து வெளியேறி முறையிடுவேன்","நண்பர்களையும் சேரச் சொல்வேன்"], a:1, e:"முதலில் சிறிய தொகை தருவது உங்கள் நம்பிக்கையைப் பெறவே. வைப்புச் செய்த பணம் திரும்பக் கிடைக்காது."},
+   {q:"போலி வேலையின் எச்சரிக்கை அறிகுறி எது?", o:["நிறுவன அலுவலகத்தில் நேர்முகத் தேர்வு","வேலை கிடைக்கும் முன் பணம் செலுத்தச் சொல்வது","எழுத்துமூல ஒப்பந்தம்"], a:1, e:"உண்மையான முதலாளிகள் வேலை தர உங்களிடம் பணம் கேட்பதில்லை."}]}
+},
+{ id:"m5", color:"#455a64", pics:["pass","twofa","url","reset","lost"],
+ en:{ title:"Passwords and phone safety", sub:"Lock your accounts and your phone",
+  cards:[
+   "A strong password is long and mixes letters, numbers and symbols. Do not use your birthday, name, ID number or phone number.",
+   "Use a different password for each account. Turn on two-step verification (2FA) in WhatsApp and Facebook, so a stolen password alone is not enough.",
+   "Fake login pages copy real ones. Check the web address letter by letter: \"faceb00k\" is not Facebook. Never type your password on a page you reached from a link in a message.",
+   "Before you sell, lend or send your phone for repair: back up, log out of your accounts and do a factory reset. Do not unlock it for strangers.",
+   "Phone lost? Use Find My Device to lock or erase it, block your SIM with your provider, change your passwords, and complain to the police at ineed.police.lk with your IMEI number."],
+  quiz:[
+   {q:"Which password is strongest?", o:["Kamala1998","123456","Blue#Mango7Rain!"], a:2, e:"Long, mixed and not about you. Names and birth years are easy to guess."},
+   {q:"You are selling your old phone. What must you do?", o:["Just remove the SIM","Back up, log out and do a factory reset","Change the lock screen PIN"], a:1, e:"Removing the SIM or changing the PIN leaves your photos and accounts on the phone."},
+   {q:"A link in a message opens a Facebook login page at \"faceb00k-login.com\". What do you do?", o:["Log in quickly","Close it. The address is fake","Log in with a different password"], a:1, e:"The real Facebook address is facebook.com. Fake pages steal the password you type."}]},
+ si:{ title:"මුරපද සහ දුරකථන ආරක්ෂාව", sub:"ඔබේ ගිණුම් සහ දුරකථනය අගුළු දමන්න",
+  cards:[
+   "ශක්තිමත් මුරපදයක් දිගයි, අකුරු, ඉලක්කම් සහ සංකේත මිශ්‍රයි. ඔබේ උපන්දිනය, නම, හැඳුනුම්පත් අංකය හෝ දුරකථන අංකය භාවිත කරන්න එපා.",
+   "සෑම ගිණුමකටම වෙනස් මුරපදයක් භාවිත කරන්න. WhatsApp සහ Facebook වල පියවර දෙකේ තහවුරු කිරීම (2FA) සක්‍රීය කරන්න. එවිට මුරපදය සොරකම් වුණත් එය පමණක් ප්‍රමාණවත් නැහැ.",
+   "ව්‍යාජ ලොග් වීමේ පිටු ඇත්ත ඒවා පිටපත් කරනවා. වෙබ් ලිපිනය අකුරෙන් අකුර පරීක්ෂා කරන්න: \"faceb00k\" Facebook නොවේ. පණිවිඩයක ලින්ක් එකකින් ගිය පිටුවක කවදාවත් මුරපදය ටයිප් කරන්න එපා.",
+   "දුරකථනය විකුණන්න, ණයට දෙන්න හෝ අලුත්වැඩියාවට දෙන්න පෙර: දත්ත backup කර, ගිණුම්වලින් ඉවත් වී (log out), factory reset කරන්න. නාඳුනන අයට එය unlock කර දෙන්න එපා.",
+   "දුරකථනය නැති වුණාද? Find My Device මගින් එය අගුළු දමන්න හෝ මකන්න, සේවා සපයන්නාගෙන් SIM එක අවහිර කරන්න, මුරපද වෙනස් කරන්න, සහ IMEI අංකය සමඟ ineed.police.lk හි පොලිසියට පැමිණිලි කරන්න."],
+  quiz:[
+   {q:"වඩාත්ම ශක්තිමත් මුරපදය කුමක්ද?", o:["Kamala1998","123456","Blue#Mango7Rain!"], a:2, e:"දිගයි, මිශ්‍රයි, ඔබ ගැන නොවේ. නම් සහ උපන් වර්ෂ අනුමාන කිරීම පහසුයි."},
+   {q:"ඔබ පරණ දුරකථනය විකුණනවා. අනිවාර්යයෙන්ම කළ යුත්තේ කුමක්ද?", o:["SIM එක ගලවනවා පමණයි","Backup කර, log out වී, factory reset කරනවා","අගුළු තිරයේ PIN එක වෙනස් කරනවා"], a:1, e:"SIM එක ගැලවීමෙන් හෝ PIN එක වෙනස් කිරීමෙන් ඔබේ ඡායාරූප සහ ගිණුම් දුරකථනයේම ඉතිරි වෙනවා."},
+   {q:"පණිවිඩයක ලින්ක් එකක් \"faceb00k-login.com\" හි Facebook ලොග් වීමේ පිටුවක් විවෘත කරනවා. ඔබ මොකද කරන්නේ?", o:["ඉක්මනින් ලොග් වෙනවා","වසා දමනවා. ලිපිනය ව්‍යාජයි","වෙනත් මුරපදයකින් ලොග් වෙනවා"], a:1, e:"ඇත්ත Facebook ලිපිනය facebook.com. ව්‍යාජ පිටු ඔබ ටයිප් කරන මුරපදය සොරකම් කරනවා."}]},
+ ta:{ title:"கடவுச்சொல் மற்றும் தொலைபேசிப் பாதுகாப்பு", sub:"உங்கள் கணக்குகளையும் தொலைபேசியையும் பூட்டுங்கள்",
+  cards:[
+   "வலுவான கடவுச்சொல் நீளமானது, எழுத்துகள், எண்கள், குறியீடுகள் கலந்தது. உங்கள் பிறந்தநாள், பெயர், அடையாள அட்டை எண் அல்லது தொலைபேசி எண்ணைப் பயன்படுத்தாதீர்கள்.",
+   "ஒவ்வொரு கணக்குக்கும் வேறு கடவுச்சொல்லைப் பயன்படுத்துங்கள். WhatsApp, Facebook-இல் இரண்டு படிச் சரிபார்ப்பை (2FA) இயக்குங்கள். அப்போது கடவுச்சொல் திருடப்பட்டாலும் அது மட்டும் போதாது.",
+   "போலி உள்நுழைவுப் பக்கங்கள் உண்மையானவற்றைப் போலவே இருக்கும். இணைய முகவரியை எழுத்து எழுத்தாகச் சரிபாருங்கள்: \"faceb00k\" என்பது Facebook அல்ல. செய்தியில் உள்ள இணைப்பு மூலம் வந்த பக்கத்தில் ஒருபோதும் கடவுச்சொல்லைத் தட்டச்சு செய்யாதீர்கள்.",
+   "தொலைபேசியை விற்கும், இரவல் கொடுக்கும் அல்லது பழுதுபார்க்கக் கொடுக்கும் முன்: தரவை backup செய்து, கணக்குகளிலிருந்து வெளியேறி (log out), factory reset செய்யுங்கள். தெரியாதவர்களுக்கு அதை unlock செய்து கொடுக்காதீர்கள்.",
+   "தொலைபேசி தொலைந்ததா? Find My Device மூலம் அதைப் பூட்டுங்கள் அல்லது அழியுங்கள், சேவை வழங்குநரிடம் SIM-ஐ முடக்குங்கள், கடவுச்சொற்களை மாற்றுங்கள், IMEI எண்ணுடன் ineed.police.lk-இல் பொலிஸில் முறையிடுங்கள்."],
+  quiz:[
+   {q:"எந்தக் கடவுச்சொல் மிகவும் வலுவானது?", o:["Kamala1998","123456","Blue#Mango7Rain!"], a:2, e:"நீளமானது, கலந்தது, உங்களைப் பற்றியது அல்ல. பெயர்களையும் பிறந்த ஆண்டுகளையும் எளிதில் ஊகிக்கலாம்."},
+   {q:"உங்கள் பழைய தொலைபேசியை விற்கிறீர்கள். கட்டாயம் என்ன செய்ய வேண்டும்?", o:["SIM-ஐ மட்டும் கழற்றுவது","Backup செய்து, log out செய்து, factory reset செய்வது","பூட்டுத் திரை PIN-ஐ மாற்றுவது"], a:1, e:"SIM-ஐக் கழற்றுவதோ PIN-ஐ மாற்றுவதோ உங்கள் படங்களையும் கணக்குகளையும் தொலைபேசியிலேயே விட்டுவிடும்."},
+   {q:"செய்தியில் உள்ள இணைப்பு \"faceb00k-login.com\" என்ற Facebook உள்நுழைவுப் பக்கத்தைத் திறக்கிறது. என்ன செய்வீர்கள்?", o:["விரைவாக உள்நுழைவேன்","மூடுவேன். முகவரி போலியானது","வேறு கடவுச்சொல்லுடன் உள்நுழைவேன்"], a:1, e:"உண்மையான Facebook முகவரி facebook.com. போலிப் பக்கங்கள் நீங்கள் தட்டச்சு செய்யும் கடவுச்சொல்லைத் திருடும்."}]}
+}
+]
+};
+</script>
+<script>// Simple SVG illustrations, drawn in code so the app stays tiny and works offline.
+window.PIC = (function(){
+ const INK="#2b1b24", SKIN="#a8673f", HAIR="#1f1418", WHITE="#ffffff", RED="#d32f2f", GREEN="#2e7d32", GOLD="#f2b01e";
+ const tint=(c,p)=>`color-mix(in srgb, ${c} ${p}%, white)`;
+ // woven-cloth background
+ const bg=(c)=>`<defs><pattern id="w${c.slice(1)}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${tint(c,16)}"/><path d="M0 7h14M7 0v14" stroke="${tint(c,26)}" stroke-width="3"/><\/pattern><\/defs>
+ <rect width="320" height="200" fill="url(#w${c.slice(1)})"/><ellipse cx="160" cy="186" rx="130" ry="10" fill="${tint(c,34)}"/>`;
+ const phone=(x,y,screen,w=96,h=168)=>`<g transform="translate(${x} ${y})"><rect x="4" y="5" width="${w}" height="${h}" rx="16" fill="rgba(0,0,0,.12)"/><rect width="${w}" height="${h}" rx="16" fill="${INK}"/><rect x="7" y="16" width="${w-14}" height="${h-32}" rx="6" fill="${WHITE}"/><rect x="${w/2-12}" y="7" width="24" height="4" rx="2" fill="#5a4450"/><g transform="translate(7 16)">${screen}<\/g><\/g>`;
+ const bubble=(x,y,w,h,fill,txt,tc=WHITE,fs=20)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="12" fill="${fill}"/><path d="M14 ${h} l-4 12 l14 -12z" fill="${fill}"/>${txt?`<text x="${w/2}" y="${h/2+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${tc}" font-family="system-ui,sans-serif">${txt}<\/text>`:""}<\/g>`;
+ const woman=(x,y,c,s=1,flip=false)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><path d="M-30 80 Q-28 30 0 26 Q28 30 30 80z" fill="${c}"/><path d="M-30 80 Q-28 30 0 26 L6 27 Q-10 50 -6 80z" fill="rgba(0,0,0,.14)"/><path d="M-8 26 L8 26 L10 36 L-10 36z" fill="${SKIN}"/><circle cx="0" cy="8" r="17" fill="${SKIN}"/><path d="M-18 6 Q-16 -14 2 -12 Q18 -12 18 4 Q10 -4 -4 -2 Q-12 0 -18 10z" fill="${HAIR}"/><circle cx="14" cy="-10" r="8" fill="${HAIR}"/><circle cx="6" cy="8" r="1.8" fill="${HAIR}"/><path d="M-30 80 Q-20 60 6 58 L-30 52z" fill="${GOLD}" opacity=".85"/><\/g>`;
+ const key=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><circle cx="0" cy="0" r="16" fill="${GOLD}"/><circle cx="0" cy="0" r="6" fill="${WHITE}"/><rect x="14" y="-5" width="46" height="10" rx="3" fill="${GOLD}"/><rect x="46" y="4" width="6" height="10" fill="${GOLD}"/><rect x="36" y="4" width="6" height="8" fill="${GOLD}"/><\/g>`;
+ const no=(x,y,r=26)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="none" stroke="${RED}" stroke-width="7"/><path d="M${-r*.7} ${r*.7} L${r*.7} ${-r*.7}" stroke="${RED}" stroke-width="7"/><\/g>`;
+ const lock=(x,y,s=1,c=INK)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 v-12 a14 14 0 0 1 28 0 v12" fill="none" stroke="${c}" stroke-width="7"/><rect x="-22" y="-2" width="44" height="34" rx="6" fill="${GOLD}"/><circle cx="0" cy="12" r="5" fill="${c}"/><rect x="-2" y="12" width="4" height="10" fill="${c}"/><\/g>`;
+ const warn=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -22 L24 18 L-24 18z" fill="${GOLD}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="-2.5" y="-8" width="5" height="14" rx="2" fill="${INK}"/><circle cx="0" cy="11" r="3" fill="${INK}"/><\/g>`;
+ const check=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="20" fill="${GREEN}"/><path d="M-9 0 l6 7 l12 -14" fill="none" stroke="${WHITE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><\/g>`;
+ const coin=(x,y,r=14)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${GOLD}"/><circle r="${r-4}" fill="none" stroke="#c98a00" stroke-width="2"/><text y="${r*.36}" text-anchor="middle" font-size="${r*.9}" font-weight="800" fill="#7a5200" font-family="system-ui,sans-serif">Rs<\/text><\/g>`;
+ const sms=(lines,c)=>`<rect x="6" y="14" width="70" height="${lines.length*15+14}" rx="8" fill="${tint(c,22)}"/>`+lines.map((l,i)=>`<text x="12" y="${32+i*15}" font-size="11" font-weight="700" fill="${l[1]||INK}" font-family="system-ui,sans-serif">${l[0]}<\/text>`).join("");
+ const S={
+  call:c=>phone(70,14,`<circle cx="41" cy="40" r="18" fill="${tint(c,40)}"/><circle cx="41" cy="34" r="7" fill="${c}"/><path d="M28 52 q13 -14 26 0" fill="${c}"/><text x="41" y="78" text-anchor="middle" font-size="10" fill="${INK}" font-family="system-ui">+94 7X XXX<\/text><circle cx="22" cy="112" r="11" fill="${RED}"/><circle cx="60" cy="112" r="11" fill="${GREEN}"/>`)+bubble(186,30,96,52,c,"Rs!!!",WHITE,22)+warn(236,140,1.2),
+  otp:c=>phone(54,14,sms([["OTP:"],["4 8 2 9",c]],c)+`<text x="41" y="110" text-anchor="middle" font-size="9" fill="#7a6870" font-family="system-ui">SMS<\/text>`)+key(196,104,-20)+`<path d="M168 90 q18 -30 46 -16" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="6 6"/>`,
+  nokey:c=>woman(96,96,c,1.05)+bubble(150,26,92,48,INK,"OTP?",WHITE,20)+key(196,126,-10)+no(222,128,34),
+  link:c=>phone(60,14,sms([["Parcel!"],["bit.ly/x2",c]],c)+`<rect x="12" y="76" width="58" height="22" rx="11" fill="${c}"/><text x="41" y="91" text-anchor="middle" font-size="10" font-weight="700" fill="${WHITE}" font-family="system-ui">PAY<\/text>`)+no(222,100,40)+`<path d="M196 150 l18 -6 l-4 18z" fill="${INK}"/>`,
+  stop:c=>`<g transform="translate(110 100)"><path d="M-24 -58 h48 l34 34 v48 l-34 34 h-48 l-34 -34 v-48z" fill="${RED}"/><path d="M-20 -50 h40 l28 28 v44 l-28 28 h-40 l-28 -28 v-44z" fill="none" stroke="${WHITE}" stroke-width="3"/><path d="M-14 22 v-36 m10 -6 v40 m10 -40 v40 m10 -34 v34 M-14 22 q14 22 34 0" fill="none" stroke="${WHITE}" stroke-width="7" stroke-linecap="round"/><\/g>`+phone(196,24,`<text x="41" y="62" text-anchor="middle" font-size="30" font-weight="800" fill="${c}" font-family="system-ui">101<\/text><circle cx="41" cy="100" r="13" fill="${GREEN}"/><path d="M35 96 q2 10 12 10" stroke="${WHITE}" stroke-width="3" fill="none"/>`,86,150),
+  wallet:c=>phone(54,14,`<rect x="10" y="12" width="62" height="34" rx="6" fill="${c}"/><text x="41" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="${WHITE}" font-family="system-ui">Rs 12,500<\/text><rect x="10" y="56" width="62" height="18" rx="9" fill="${tint(c,30)}"/><rect x="10" y="80" width="62" height="18" rx="9" fill="${tint(c,30)}"/>`)+`<path d="M160 110 q30 -40 70 -24" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="6 6"/>`+coin(176,84)+coin(198,70,11)+`<g transform="translate(250 110)"><path d="M-34 0 L0 -30 L34 0z" fill="${RED}"/><rect x="-26" y="0" width="52" height="44" fill="${WHITE}" stroke="${INK}" stroke-width="3"/><rect x="-8" y="16" width="16" height="28" fill="${c}"/><\/g>`,
+  pin:c=>phone(110,14,`<text x="41" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="${INK}" font-family="system-ui">• • • •<\/text>`+[0,1,2,3].map(r=>[0,1,2].map(k=>`<circle cx="${18+k*23}" cy="${42+r*22}" r="8" fill="${tint(c,35)}"/>`).join("")).join(""))+`<path d="M108 150 q-6 -40 30 -60 q30 -14 56 -6 q22 8 10 22 q-20 2 -36 12 q24 -2 40 6 q10 12 -6 18 l-40 6 q-30 10 -54 2z" fill="${SKIN}" stroke="#7d4a2c" stroke-width="2"/>`,
+  fakesms:c=>phone(58,14,sms([["+ Rs 5,000",GREEN],["received?"]],c)+`<rect x="10" y="74" width="62" height="20" rx="10" fill="${RED}"/><text x="41" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="${WHITE}" font-family="system-ui">SEND BACK<\/text>`)+`<g transform="translate(222 92)"><circle r="34" fill="${tint(c,8)}" stroke="${INK}" stroke-width="7"/><text y="8" text-anchor="middle" font-size="24" font-weight="800" fill="${RED}" font-family="system-ui">?<\/text><path d="M24 24 l26 26" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><\/g>`,
+  lock:c=>phone(60,14,`<g transform="translate(41 58)">${lock(0,-8,1.1)}<\/g><text x="41" y="112" text-anchor="middle" font-size="10" fill="#7a6870" font-family="system-ui">PIN<\/text>`)+`<g transform="translate(206 70)"><path d="M0 0 h48 l14 14 v62 h-62z" fill="${c}"/><rect x="12" y="24" width="38" height="36" rx="4" fill="${GOLD}"/><path d="M12 42 h38 M31 24 v36" stroke="#c98a00" stroke-width="2"/><\/g>`+no(236,108,46),
+  atm:c=>`<g transform="translate(70 56) rotate(-8)"><rect x="5" y="6" width="150" height="94" rx="12" fill="rgba(0,0,0,.12)"/><rect width="150" height="94" rx="12" fill="${c}"/><rect x="16" y="26" width="28" height="22" rx="4" fill="${GOLD}"/><rect x="16" y="62" width="110" height="8" rx="4" fill="${tint(c,55)}"/><\/g><g transform="translate(240 96)"><path d="M0 -44 L36 -30 v28 q0 34 -36 50 q-36 -16 -36 -50 v-28z" fill="${INK}"/><path d="M-12 0 l8 9 l16 -18" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><\/g>`,
+  privacy:c=>phone(56,14,`<circle cx="41" cy="44" r="26" fill="${tint(c,30)}"/>`+woman(41,36,c,.42)+`<rect x="10" y="84" width="62" height="10" rx="5" fill="${tint(c,30)}"/><rect x="10" y="100" width="44" height="10" rx="5" fill="${tint(c,30)}"/>`)+lock(232,92,1.6),
+  photo:c=>`<g transform="translate(52 40) rotate(-6)"><rect x="4" y="6" width="120" height="104" rx="6" fill="rgba(0,0,0,.12)"/><rect width="120" height="104" rx="6" fill="${WHITE}" stroke="${INK}" stroke-width="3"/><rect x="10" y="10" width="100" height="70" fill="${tint(c,30)}"/><circle cx="84" cy="30" r="10" fill="${GOLD}"/><path d="M10 80 l30 -34 l24 26 l14 -12 l32 20z" fill="${c}"/><\/g><path d="M186 96 h40" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M222 82 l16 14 l-16 14" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+warn(268,96,1.3),
+  shield:c=>woman(110,100,c,1.1)+`<g transform="translate(214 98)"><path d="M0 -58 L46 -40 v36 q0 44 -46 64 q-46 -20 -46 -64 v-36z" fill="${c}"/><path d="M0 -46 L36 -32 v28 q0 34 -36 50z" fill="rgba(255,255,255,.18)"/><path d="M0 22 q-30 -18 -30 -36 q0 -14 14 -14 q10 0 16 10 q6 -10 16 -10 q14 0 14 14 q0 18 -30 36z" fill="${WHITE}"/><\/g>`,
+  report:c=>phone(60,14,`<text x="41" y="56" text-anchor="middle" font-size="26" font-weight="800" fill="${c}" font-family="system-ui">1938<\/text><text x="41" y="74" text-anchor="middle" font-size="10" fill="#7a6870" font-family="system-ui">24h<\/text><circle cx="41" cy="106" r="13" fill="${GREEN}"/><path d="M35 102 q2 10 12 10" stroke="${WHITE}" stroke-width="3" fill="none"/>`)+`<g transform="translate(190 46)"><rect width="96" height="70" rx="6" fill="${WHITE}" stroke="${INK}" stroke-width="3"/><rect x="10" y="12" width="76" height="8" rx="4" fill="${tint(c,40)}"/><rect x="10" y="28" width="56" height="8" rx="4" fill="${tint(c,40)}"/><rect x="10" y="44" width="66" height="8" rx="4" fill="${tint(c,40)}"/><\/g>`+check(272,126,1),
+  friends:c=>woman(124,100,c,1.05)+woman(200,100,"#00796b",1.05,true)+`<path d="M150 116 q20 -10 34 -2" stroke="${SKIN}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M162 50 q-12 -8 -12 -16 q0 -7 7 -7 q5 0 5 5 q0 -5 5 -5 q7 0 7 7 q0 8 -12 16z" fill="${RED}"/>`,
+  ad:c=>`<g transform="translate(70 26)"><rect x="5" y="6" width="180" height="128" rx="10" fill="rgba(0,0,0,.12)"/><rect width="180" height="128" rx="10" fill="${WHITE}" stroke="${INK}" stroke-width="3"/><rect x="0" y="0" width="180" height="34" rx="10" fill="${c}"/><text x="90" y="24" text-anchor="middle" font-size="18" font-weight="800" fill="${WHITE}" font-family="system-ui">JOB ABROAD!<\/text><path d="M30 92 l60 -30 l10 6 l-30 22 l40 -4 l8 6 l-56 14z" fill="${INK}"/><\/g>`+warn(260,140,1.3)+coin(244,42,16),
+  flags:c=>[0,1,2].map(i=>`<g transform="translate(70 ${42+i*48})">${warn(18,4,.85)}<rect x="46" y="-6" width="${150-i*24}" height="14" rx="7" fill="${tint(c,45)}"/><\/g>`).join("")+coin(262,80,22),
+  agency:c=>`<g transform="translate(72 34)"><rect width="110" height="130" fill="${WHITE}" stroke="${INK}" stroke-width="3"/>`+[0,1,2].map(r=>[0,1,2].map(k=>`<rect x="${14+k*30}" y="${14+r*32}" width="22" height="22" fill="${tint(c,40)}"/>`).join("")).join("")+`<rect x="42" y="104" width="26" height="26" fill="${c}"/><\/g>`+phone(206,30,`<text x="38" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="${c}" font-family="system-ui">1989<\/text>`+check(38,92,.8),76,138),
+  loan:c=>phone(110,14,`<text x="41" y="50" text-anchor="middle" font-size="34" font-weight="900" fill="${RED}" font-family="system-ui">%<\/text><text x="41" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="${INK}" font-family="system-ui">LOAN 5 min<\/text>`)+bubble(40,40,52,34,RED,"!",WHITE,20)+bubble(232,30,52,34,RED,"!!",WHITE,20)+bubble(236,110,52,34,RED,"!",WHITE,20),
+  pass:c=>phone(60,14,`<rect x="8" y="20" width="66" height="22" rx="6" fill="${tint(c,22)}"/><text x="14" y="36" font-size="13" font-weight="800" fill="${INK}" font-family="system-ui">B#m7R!x2<\/text>`+[0,1,2,3].map(i=>`<rect x="${8+i*17}" y="52" width="14" height="7" rx="3" fill="${GREEN}"/>`).join("")+`<text x="41" y="80" text-anchor="middle" font-size="10" fill="#7a6870" font-family="system-ui">STRONG<\/text>`)+`<g transform="translate(232 100)"><path d="M0 -50 L42 -34 v32 q0 40 -42 58 q-42 -18 -42 -58 v-32z" fill="${c}"/><path d="M-14 0 l10 11 l20 -22" fill="none" stroke="${GOLD}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><\/g>`,
+  twofa:c=>phone(54,14,`${lock(41,40,.9)}<text x="41" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="${c}" font-family="system-ui">1 2 3 4 5 6<\/text>`)+`<text x="186" y="70" font-size="40" font-weight="900" fill="${INK}" font-family="system-ui">2FA<\/text>`+check(214,124,1.3),
+  url:c=>`<g transform="translate(40 40)"><rect x="5" y="6" width="240" height="120" rx="10" fill="rgba(0,0,0,.12)"/><rect width="240" height="120" rx="10" fill="${WHITE}" stroke="${INK}" stroke-width="3"/><rect width="240" height="30" rx="10" fill="${tint(c,30)}"/><rect x="12" y="7" width="216" height="17" rx="8" fill="${WHITE}"/><text x="22" y="20" font-size="12" font-weight="700" fill="${INK}" font-family="system-ui">www.faceb<tspan fill="${RED}">00<\/tspan>k-login.com<\/text><rect x="60" y="52" width="120" height="14" rx="5" fill="${tint(c,25)}"/><rect x="60" y="74" width="120" height="14" rx="5" fill="${tint(c,25)}"/><rect x="86" y="96" width="68" height="14" rx="7" fill="${c}"/><\/g><g transform="translate(250 136)"><circle r="22" fill="${WHITE}" stroke="${INK}" stroke-width="6"/><path d="M16 16 l18 18" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><\/g>`,
+  reset:c=>phone(110,14,`<g transform="translate(41 64)"><path d="M-22 0 a22 22 0 1 1 8 17" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-30 -6 l8 8 l8 -10" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><\/g><text x="41" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="#7a6870" font-family="system-ui">RESET<\/text>`)+coin(60,70,18)+`<path d="M78 74 h26" stroke="${INK}" stroke-width="4" stroke-dasharray="5 5"/>`+`<g transform="translate(256 100)"><rect x="-30" y="-14" width="60" height="44" rx="6" fill="${GOLD}"/><path d="M-30 -14 l30 24 l30 -24" fill="none" stroke="#c98a00" stroke-width="3"/><\/g>`,
+  lost:c=>`<g transform="translate(110 92)"><path d="M0 64 q-46 -50 -46 -84 a46 46 0 0 1 92 0 q0 34 -46 84z" fill="${c}"/><circle cy="-22" r="18" fill="${WHITE}"/><text y="-14" text-anchor="middle" font-size="24" font-weight="900" fill="${c}" font-family="system-ui">?<\/text><\/g>`+phone(196,24,`<text x="38" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="${INK}" font-family="system-ui">IMEI<\/text><text x="38" y="56" text-anchor="middle" font-size="9" fill="#7a6870" font-family="system-ui">35-2093-..<\/text>${lock(38,86,.7)}`,76,138),
+  tasks:c=>`<g transform="translate(96 82)"><rect x="-40" y="-10" width="22" height="50" rx="4" fill="${c}"/><path d="M-14 -10 q6 -34 20 -38 q10 0 8 16 l-4 14 h28 q12 2 8 14 l-8 30 q-4 10 -14 10 h-38z" fill="${SKIN}"/><\/g>`+coin(170,64)+`<path d="M200 76 q30 4 34 40" fill="none" stroke="${INK}" stroke-width="4" stroke-dasharray="6 6"/><g transform="translate(244 136)"><rect x="-30" y="-14" width="60" height="40" rx="6" fill="${INK}"/><rect x="-14" y="-18" width="28" height="6" rx="3" fill="${GOLD}"/><\/g>`+no(244,140,38)
+ };
+ return (kind,c)=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">${bg(c)}${(S[kind]||S.call)(c)}<\/svg>`;
+})();
+</script>
+<script>// Baseline / endline survey. The same 10 knowledge items (K) and 3 confidence items (C) are asked at both points.
+// About-you items (A) are asked at baseline only; feedback items (F) at endline only.
+// Knowledge items are different scenarios from the lesson quizzes, so the endline is not just a memory test.
+window.SURVEY = {
+ui: {
+ en:{ baseTitle:"Before you start", baseIntro:"15 quick questions (about 5 minutes) to see what you know now. It is fine to choose \"I don't know\". You will not see right or wrong answers yet.",
+  endTitle:"Final check", endIntro:"You finished all the lessons! Answer the same questions again so we can see what you learned.",
+  begin:"Start", skip:"Skip for now", thanks:"Thank you!", thanksBase:"Now start the first lesson.", before:"Before", now:"Now", dk:"I don't know", item:"Question" },
+ si:{ baseTitle:"ආරම්භ කිරීමට පෙර", baseIntro:"ඔබ දැනට දන්නා දේ බලන්න ඉක්මන් ප්‍රශ්න 15ක් (මිනිත්තු 5ක් පමණ). \"මම දන්නේ නැහැ\" තෝරාගැනීම කමක් නැහැ. හරි වැරදි පිළිතුරු දැන් පෙන්වන්නේ නැහැ.",
+  endTitle:"අවසන් පරීක්ෂාව", endIntro:"ඔබ සියලු පාඩම් අවසන් කළා! ඔබ ඉගෙන ගත් දේ බලන්න එම ප්‍රශ්නවලටම නැවත පිළිතුරු දෙන්න.",
+  begin:"ආරම්භ කරන්න", skip:"දැනට මඟ හරින්න", thanks:"ස්තූතියි!", thanksBase:"දැන් පළමු පාඩම ආරම්භ කරන්න.", before:"පෙර", now:"දැන්", dk:"මම දන්නේ නැහැ", item:"ප්‍රශ්නය" },
+ ta:{ baseTitle:"தொடங்கும் முன்", baseIntro:"நீங்கள் இப்போது அறிந்ததைப் பார்க்க 15 சிறிய கேள்விகள் (சுமார் 5 நிமிடம்). \"எனக்குத் தெரியாது\" என்பதைத் தேர்வு செய்வது பரவாயில்லை. சரி, தவறு பதில்கள் இப்போது காட்டப்படாது.",
+  endTitle:"இறுதிச் சோதனை", endIntro:"எல்லாப் பாடங்களையும் முடித்துவிட்டீர்கள்! நீங்கள் கற்றதைப் பார்க்க அதே கேள்விகளுக்கு மீண்டும் பதிலளியுங்கள்.",
+  begin:"தொடங்கு", skip:"இப்போது தவிர்", thanks:"நன்றி!", thanksBase:"இப்போது முதல் பாடத்தைத் தொடங்குங்கள்.", before:"முன்", now:"இப்போது", dk:"எனக்குத் தெரியாது", item:"கேள்வி" }
+},
+items: [
+ {id:"K1", type:"mcq", a:1,
+  en:{q:"A caller says he is from your phone company. To \"fix your SIM\" he asks for the 6-digit code just sent to you. You should:", o:["Tell him the code","Hang up and not share the code","Ask him to call back later, then share it"]},
+  si:{q:"ඔබේ දුරකථන සමාගමෙන් කියා කෙනෙක් අමතනවා. \"SIM එක හදන්න\" දැන් එවපු ඉලක්කම් 6ක කේතය ඉල්ලනවා. ඔබ කළ යුත්තේ:", o:["කේතය කියනවා","ඇමතුම විසන්ධි කර කේතය නොකියා ඉන්නවා","පසුව අමතන්න කියා, එවිට කේතය කියනවා"]},
+  ta:{q:"உங்கள் தொலைபேசி நிறுவனத்திலிருந்து என்று ஒருவர் அழைக்கிறார். \"SIM-ஐச் சரிசெய்ய\" இப்போது அனுப்பிய 6 இலக்கக் குறியீட்டைக் கேட்கிறார். நீங்கள் செய்ய வேண்டியது:", o:["குறியீட்டைச் சொல்வது","அழைப்பைத் துண்டித்து, குறியீட்டைச் சொல்லாமல் இருப்பது","பிறகு அழைக்கச் சொல்லி, அப்போது சொல்வது"]}},
+ {id:"K2", type:"mcq", a:0,
+  en:{q:"What is an OTP?", o:["A one-time secret code sent to your phone","An app for sending money","A type of SIM card"]},
+  si:{q:"OTP එකක් කියන්නේ කුමක්ද?", o:["ඔබේ දුරකථනයට එන, එක් වරක් පමණක් භාවිත කරන රහස් කේතයක්","මුදල් යවන ඇප් එකක්","SIM කාඩ් වර්ගයක්"]},
+  ta:{q:"OTP என்பது என்ன?", o:["உங்கள் தொலைபேசிக்கு வரும், ஒருமுறை மட்டும் பயன்படும் இரகசியக் குறியீடு","பணம் அனுப்பும் ஆப்","ஒரு வகை SIM அட்டை"]}},
+ {id:"K3", type:"mcq", a:1,
+  en:{q:"An SMS says you won Rs. 100,000. \"Tap the link to claim.\" What is best?", o:["Tap the link","Delete it without tapping","Forward it to friends"]},
+  si:{q:"ඔබ රු. 100,000ක් දිනුවා, \"ලබාගන්න ලින්ක් එක ඔබන්න\" කියා SMS එකක් එනවා. හොඳම දේ:", o:["ලින්ක් එක ඔබනවා","ලින්ක් එක නොඔබා මකා දමනවා","යාළුවන්ට ෆෝවර්ඩ් කරනවා"]},
+  ta:{q:"நீங்கள் ரூ. 100,000 வென்றுள்ளீர்கள், \"பெற இணைப்பைத் தொடுங்கள்\" என்று SMS வருகிறது. சிறந்தது:", o:["இணைப்பைத் தொடுவது","இணைப்பைத் தொடாமல் நீக்குவது","நண்பர்களுக்கு forward செய்வது"]}},
+ {id:"K4", type:"mcq", a:1,
+  en:{q:"What is the best way to protect your mobile money account?", o:["Share the PIN only with family","Keep the PIN secret and lock your phone","Write the PIN on the back of your phone"]},
+  si:{q:"ඔබේ ජංගම මුදල් ගිණුම ආරක්ෂා කරගන්න හොඳම ක්‍රමය:", o:["PIN එක පවුලේ අයට පමණක් කියනවා","PIN එක රහසිගතව තබා දුරකථනය අගුළු දමනවා","PIN එක දුරකථනයේ පිටුපස ලියනවා"]},
+  ta:{q:"உங்கள் மொபைல் பணக் கணக்கைப் பாதுகாக்கச் சிறந்த வழி:", o:["PIN-ஐக் குடும்பத்தினருக்கு மட்டும் சொல்வது","PIN-ஐ இரகசியமாக வைத்து, தொலைபேசியைப் பூட்டுவது","PIN-ஐத் தொலைபேசியின் பின்புறம் எழுதுவது"]}},
+ {id:"K5", type:"mcq", a:1,
+  en:{q:"An SMS says \"Rs. 3,000 received\". Then someone calls and asks you to send it back. What do you do first?", o:["Send the money back","Check your real balance","Give your PIN"]},
+  si:{q:"\"රු. 3,000ක් ලැබුණා\" කියා SMS එකක් එනවා. පස්සේ කෙනෙක් අමතා එය ආපසු යවන්න කියනවා. මුලින්ම ඔබ මොකද කරන්නේ?", o:["මුදල් ආපසු යවනවා","ඔබේ ඇත්ත ශේෂය පරීක්ෂා කරනවා","ඔබේ PIN එක දෙනවා"]},
+  ta:{q:"\"ரூ. 3,000 கிடைத்தது\" என்று SMS வருகிறது. பின்னர் ஒருவர் அழைத்து அதைத் திருப்பி அனுப்பச் சொல்கிறார். முதலில் என்ன செய்வீர்கள்?", o:["பணத்தைத் திருப்பி அனுப்புவது","உங்கள் உண்மையான இருப்பைச் சரிபார்ப்பது","உங்கள் PIN-ஐக் கொடுப்பது"]}},
+ {id:"K6", type:"mcq", a:1,
+  en:{q:"Someone you met online asks for private photos and promises to delete them. What is safest?", o:["Send them, he promised","Do not send them","Send just one"]},
+  si:{q:"ඔන්ලයින් හමුවූ කෙනෙක් පෞද්ගලික ඡායාරූප ඉල්ලා, ඒවා මකා දමනවා කියා පොරොන්දු වෙනවා. ආරක්ෂිතම දේ:", o:["පොරොන්දු වුණ නිසා යවනවා","යවන්නේ නැහැ","එකක් පමණක් යවනවා"]},
+  ta:{q:"இணையத்தில் சந்தித்த ஒருவர் தனிப்பட்ட படங்களைக் கேட்டு, அவற்றை நீக்குவதாக வாக்களிக்கிறார். மிகவும் பாதுகாப்பானது:", o:["வாக்களித்ததால் அனுப்புவது","அனுப்பாமல் இருப்பது","ஒன்றை மட்டும் அனுப்புவது"]}},
+ {id:"K7", type:"mcq", a:2,
+  en:{q:"If someone threatens to share your photos, which is true?", o:["It is your fault","Paying will surely make it stop","Save proof and report it. It is not your fault"]},
+  si:{q:"කෙනෙක් ඔබේ ඡායාරූප බෙදා හරිනවා කියා තර්ජනය කරනවා නම්, සත්‍ය වන්නේ කුමක්ද?", o:["එය ඔබේ වරදයි","මුදල් දුන්නොත් අනිවාර්යයෙන්ම නවතිනවා","සාක්ෂි සුරැක වාර්තා කරන්න. එය ඔබේ වරදක් නොවේ"]},
+  ta:{q:"உங்கள் படங்களைப் பகிர்வேன் என்று ஒருவர் மிரட்டினால், எது உண்மை?", o:["அது உங்கள் தவறு","பணம் கொடுத்தால் நிச்சயம் நிற்கும்","ஆதாரத்தைச் சேமித்து முறையிடுங்கள். அது உங்கள் தவறு அல்ல"]}},
+ {id:"K8", type:"mcq", a:0,
+  en:{q:"Which number is Sri Lanka's 24-hour Women's Helpline?", o:["1938","1990","110"]},
+  si:{q:"ශ්‍රී ලංකාවේ පැය 24 කාන්තා උපකාරක සේවාවේ අංකය කුමක්ද?", o:["1938","1990","110"]},
+  ta:{q:"இலங்கையின் 24 மணி நேரப் பெண்கள் உதவி எண் எது?", o:["1938","1990","110"]}},
+ {id:"K9", type:"mcq", a:1,
+  en:{q:"An agent asks for money before you get a job abroad. What should you do?", o:["Pay quickly","Call 1989 to check the agency with the SLBFE","Give your passport to hold your place"]},
+  si:{q:"විදේශ රැකියාව ලැබීමට පෙර නියෝජිතයෙක් මුදල් ඉල්ලනවා. ඔබ කළ යුත්තේ:", o:["ඉක්මනින් ගෙවනවා","1989 අමතා SLBFE වෙතින් ආයතනය පරීක්ෂා කරනවා","තැන වෙන් කරගන්න ගමන් බලපත්‍රය දෙනවා"]},
+  ta:{q:"வெளிநாட்டு வேலை கிடைக்கும் முன் ஒரு முகவர் பணம் கேட்கிறார். நீங்கள் செய்ய வேண்டியது:", o:["விரைவாகச் செலுத்துவது","1989 அழைத்து SLBFE-இடம் நிறுவனத்தைச் சரிபார்ப்பது","இடத்தை உறுதிசெய்யக் கடவுச்சீட்டைக் கொடுப்பது"]}},
+ {id:"K10", type:"mcq", a:1,
+  en:{q:"An app pays you for liking videos, then asks you to deposit Rs. 5,000. This is:", o:["A good job","A scam","Safe if your friends do it"]},
+  si:{q:"වීඩියෝ ලයික් කළාට මුදල් දෙන ඇප් එකක්, පස්සේ රු. 5,000ක් තැන්පත් කරන්න කියනවා. මෙය:", o:["හොඳ රැකියාවක්","වංචාවක්","යාළුවෝ කරනවා නම් ආරක්ෂිතයි"]},
+  ta:{q:"வீடியோக்களை like செய்யப் பணம் தரும் ஒரு ஆப், பின்னர் ரூ. 5,000 வைப்புச் செய்யச் சொல்கிறது. இது:", o:["நல்ல வேலை","மோசடி","நண்பர்கள் செய்தால் பாதுகாப்பானது"]}},
+ {id:"C1", type:"scale",
+  en:{q:"I can tell when a call or SMS is a scam.", lo:"Not at all", hi:"Very sure"},
+  si:{q:"ඇමතුමක් හෝ SMS එකක් වංචාවක්දැයි මට හඳුනාගත හැකියි.", lo:"කොහෙත්ම නැහැ", hi:"හොඳටම විශ්වාසයි"},
+  ta:{q:"ஒரு அழைப்பு அல்லது SMS மோசடியா என்று என்னால் கண்டறிய முடியும்.", lo:"இல்லவே இல்லை", hi:"முழுமையாக உறுதி"}},
+ {id:"C2", type:"scale",
+  en:{q:"I know how to keep my phone and money accounts safe.", lo:"Not at all", hi:"Very sure"},
+  si:{q:"මගේ දුරකථනය සහ මුදල් ගිණුම් ආරක්ෂා කරගන්නේ කෙසේදැයි මම දන්නවා.", lo:"කොහෙත්ම නැහැ", hi:"හොඳටම විශ්වාසයි"},
+  ta:{q:"என் தொலைபேசியையும் பணக் கணக்குகளையும் எப்படிப் பாதுகாப்பது என்று எனக்குத் தெரியும்.", lo:"இல்லவே இல்லை", hi:"முழுமையாக உறுதி"}},
+ {id:"C3", type:"scale",
+  en:{q:"I know where to get help if someone harasses me online.", lo:"Not at all", hi:"Very sure"},
+  si:{q:"කෙනෙක් ඔන්ලයින් හිරිහැර කළොත් උදව් ලබාගත හැක්කේ කොහෙන්දැයි මම දන්නවා.", lo:"කොහෙත්ම නැහැ", hi:"හොඳටම විශ්වාසයි"},
+  ta:{q:"இணையத்தில் யாராவது துன்புறுத்தினால் எங்கே உதவி பெறுவது என்று எனக்குத் தெரியும்.", lo:"இல்லவே இல்லை", hi:"முழுமையாக உறுதி"}},
+ {id:"A1", type:"choice", phase:"base",
+  en:{q:"Your age group", o:["Under 18","18–24","25–34","35 or older"]},
+  si:{q:"ඔබේ වයස් කාණ්ඩය", o:["18ට අඩු","18–24","25–34","35 හෝ වැඩි"]},
+  ta:{q:"உங்கள் வயதுப் பிரிவு", o:["18-க்குக் குறைவு","18–24","25–34","35 அல்லது அதற்கு மேல்"]}},
+ {id:"A2", type:"choice", phase:"base",
+  en:{q:"You are:", o:["A woman","A man","Prefer not to say"]},
+  si:{q:"ඔබ:", o:["කාන්තාවක්","පිරිමියෙක්","කියන්න අකමැතියි"]},
+  ta:{q:"நீங்கள்:", o:["பெண்","ஆண்","சொல்ல விரும்பவில்லை"]}},
+ {id:"F1", type:"scale", phase:"end",
+  en:{q:"How useful was this app?", lo:"Not useful", hi:"Very useful"},
+  si:{q:"මෙම ඇප් එක කෙතරම් ප්‍රයෝජනවත්ද?", lo:"ප්‍රයෝජනයක් නැහැ", hi:"ඉතා ප්‍රයෝජනවත්"},
+  ta:{q:"இந்த ஆப் எவ்வளவு பயனுள்ளதாக இருந்தது?", lo:"பயனில்லை", hi:"மிகவும் பயனுள்ளது"}},
+ {id:"F2", type:"choice", phase:"end",
+  en:{q:"Would you tell a friend to use it?", o:["Yes","Maybe","No"]},
+  si:{q:"මෙය භාවිත කරන්න ඔබ යාළුවෙකුට කියනවාද?", o:["ඔව්","සමහරවිට","නැහැ"]},
+  ta:{q:"இதைப் பயன்படுத்த ஒரு நண்பரிடம் சொல்வீர்களா?", o:["ஆம்","இருக்கலாம்","இல்லை"]}}
+]
+};
+</script>
+<script>
+{
+// ---------- Settings for the pilot (edit these before hosting) ----------
+const CONFIG = {
+  pilot: true,            // show the consent screen and log anonymous quiz results
+  endpoint: "",           // optional: URL that accepts POSTed JSON (e.g. a Google Apps Script web app)
+  recorded: [],           // languages that have recorded audio in audio/<lang>/<key>.mp3, e.g. ["si","ta"]
+  exitUrl: "https://www.google.com/search?q=weather+colombo",
+  // Logos: put image files in logos/ with these names. Until a file is there, the name shows as text.
+  partners: [
+    {role:"lead",    name:"UNSW Sydney",         logo:"logos/unsw.png"},
+    {role:"partner", name:"LK Foundation",       logo:"logos/lk-foundation.png"},
+    {role:"funder",  name:"Sasakawa Peace Foundation", logo:"logos/sasakawa.png"}
+  ]
+};
+const ROLE = {
+  en:{lead:"Developed by", partner:"Implementation partner", funder:"Funded by"},
+  si:{lead:"සංවර්ධනය කළේ", partner:"ක්‍රියාත්මක කිරීමේ හවුල්කරු", funder:"අරමුදල් සපයන්නේ"},
+  ta:{lead:"உருவாக்கியது", partner:"செயல்படுத்தும் கூட்டாளர்", funder:"நிதியுதவி"}
+};
+const partners = () => `<footer class="pt"><div class="pof"><a href="https://www.hithawathi.lk/" rel="noreferrer" target="_blank">${esc(T("partOf"))} ↗</a></div>${CONFIG.partners.map(p => `<div class="pc"><small>${esc(ROLE[S.lang||"en"][p.role])}</small>
+  <img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b hidden>${esc(p.name)}</b></div>`).join("")}</footer>`;
+const C = window.CONTENT, M = C.modules, KEY = "cybersafelanka.v1";
+const ICON = {
+  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="currentColor"/></svg>',
+  spk:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
+  tel:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>'
+};
+const SPOOL = '<svg class="spool" viewBox="0 0 150 130" aria-hidden="true"><circle cx="96" cy="70" r="58" fill="rgba(255,255,255,.08)"/><path d="M46 52 a72 72 0 0 1 100 0" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><path d="M64 70 a46 46 0 0 1 64 0" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><path d="M96 126 q-32 -20 -32 -38 q0 -15 15 -15 q11 0 17 10 q6 -10 17 -10 q15 0 15 15 q0 18 -32 38z" fill="#f2b01e"/></svg>';
+
+// ---------- state ----------
+let S = {lang:null, consent:null, code:"", sid:"", prog:{}, log:[], queue:[], sv:{base:{ans:{}}, end:{ans:{}}}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
+if (!S.sv || !S.sv.base) S.sv = {base:{ans:{}}, end:{ans:{}}};
+if (!S.sid) S.sid = Math.random().toString(36).slice(2,10);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+save();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T = k => C.ui[S.lang || "en"][k];
+const L = m => m[S.lang || "en"];
+const app = document.getElementById("app");
+let QZ = null; // current quiz: {mi, order:[[optIdx...]...], ans:[]}
+
+// ---------- pilot logging ----------
+function log(ev) {
+  if (!CONFIG.pilot || S.consent !== "yes") return;
+  const e = Object.assign({sid:S.sid, code:S.code, lang:S.lang, ts:new Date().toISOString()}, ev);
+  S.log.push(e); S.queue.push(e); save(); send();
+}
+function send() {
+  if (!CONFIG.endpoint || !S.queue.length || navigator.onLine === false) return;
+  const batch = S.queue.slice();
+  fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({events:batch})})
+    .then(() => { S.queue = S.queue.slice(batch.length); save(); }).catch(() => {});
+}
+window.addEventListener("online", send);
+
+// ---------- audio: recorded file first, then the phone's own voice ----------
+let curAudio = null, curBtn = null;
+const LANGTAG = {en:"en", si:"si", ta:"ta"};
+function voiceFor(l) {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const m = vs.filter(v => v.lang.toLowerCase().replace("_","-").startsWith(LANGTAG[l]));
+  if (l === "en") return m.find(v => /en-(in|lk|gb)/i.test(v.lang)) || m[0];
+  return m[0];
+}
+if (window.speechSynthesis) speechSynthesis.getVoices();
+function setBtn(on) { if (curBtn) { curBtn.classList.toggle("on", on); curBtn.innerHTML = (on ? ICON.stop : ICON.spk) + esc(on ? T("stop") : T("listen")); } }
+function stopAudio() {
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e) {}
+  setBtn(false);
+}
+function tts(text) {
+  const v = voiceFor(S.lang);
+  if (!window.speechSynthesis || (!v && S.lang !== "en")) { toast(T("noVoice")); setBtn(false); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = {en:"en-IN", si:"si-LK", ta:"ta-LK"}[S.lang]; if (v) u.voice = v; u.rate = .9;
+  u.onend = u.onerror = () => setBtn(false);
+  speechSynthesis.speak(u); setBtn(true);
+}
+function play(btn, key, text) {
+  const was = btn === curBtn && btn.classList.contains("on");
+  stopAudio(); curBtn = btn;
+  if (was) return;
+  if (CONFIG.recorded.includes(S.lang)) {
+    const a = new Audio(`audio/${S.lang}/${key}.mp3`); let fell = false;
+    const fall = () => { if (fell || curAudio !== a) return; fell = true; curAudio = null; tts(text); };
+    curAudio = a; a.onended = () => setBtn(false); a.onerror = fall;
+    a.play().then(() => setBtn(true)).catch(fall);
+  } else tts(text);
+}
+let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 4000); }
+
+// ---------- building blocks ----------
+const bar = (title, backTo, color) => `<div class="bar" style="${color?`background:${color}`:""}">
+  ${backTo ? `<button class="ib" data-go="${backTo}" aria-label="${esc(T("back"))}">${ICON.back}</button>` : ""}
+  <div class="t">${esc(title)}</div>
+  <a class="exit" href="${esc(CONFIG.exitUrl)}" rel="noreferrer" data-exit>${esc(T("quickExit"))}</a></div>`;
+const listenBtn = (key, text) => `<button class="lis" data-say="${key}" data-text="${esc(text)}">${ICON.spk}${esc(T("listen"))}</button>`;
+const best = id => (S.prog[id] && S.prog[id].best);
+
+// ---------- views ----------
+function vLang() {
+  return `<div class="hero"><h1>CyberSafeLanka</h1><p>සයිබර් ආරක්ෂාව · இணையப் பாதுகாப்பு · Cyber safety</p>${SPOOL}</div>
+  <div class="prompt">භාෂාව තෝරන්න · மொழியைத் தேர்ந்தெடுக்கவும் · Choose your language</div>
+  <div class="lang">${["si","ta","en"].map(l => `<button data-lang="${l}" lang="${l}">${esc(C.ui[l].lang)}</button>`).join("")}</div>${partners()}`;
+}
+function vConsent() {
+  return bar(T("consentTitle"), "lang") + `<div class="card"><h2>${esc(T("consentTitle"))}</h2><p>${esc(T("consentBody"))}</p>
+   ${listenBtn("consent", T("consentBody"))}
+   <label for="code">${esc(T("code"))}</label><input id="code" inputmode="text" autocomplete="off" maxlength="12" value="${esc(S.code)}"></div>
+   <div class="stack"><button class="btn" data-consent="yes">${esc(T("agree"))}</button><button class="btn g" data-consent="no">${esc(T("noShare"))}</button></div>`;
+}
+function vHome() {
+  const mods = M.map((m,i) => { const b = best(m.id), d = L(m);
+    return `<button class="mod" data-go="${m.id}-c1" style="--mc:${m.color}"><div class="sw">${PIC(m.pics[0], m.color)}</div>
+    <div><b>${i+1}. ${esc(d.title)}</b><span>${esc(d.sub)}</span>
+    <i class="${b!=null?"dn":""}">${b!=null ? `✓ ${esc(T("best"))} ${b}/${d.quiz.length}` : `5 ${esc(T("min"))}`}</i></div></button>`; }).join("");
+  return `<div class="hero"><h1 id="brand">CyberSafeLanka</h1><p>${esc(T("appSub"))}</p><button class="lchip" data-go="lang">${esc(T("changeLang"))}: ${esc(T("lang"))}</button>${SPOOL}</div>
+  <div class="pad">${allDone() && !S.sv.end.done ? `<button class="endbtn" data-go="end"><span>${esc(U("endTitle"))}</span></button>` : ""}${!S.sv.base.done ? `<button class="endbtn" style="background:var(--surf);color:var(--ink)" data-go="base"><span>${esc(U("baseTitle"))}</span></button>` : ""}<h2>${esc(T("modules"))}</h2><div class="mods">${mods}</div>
+  <button class="helpbtn" data-go="help">${ICON.tel}<span>${esc(T("helpTitle"))}</span></button></div>
+  <div class="foot"><span>v1 pilot</span>${CONFIG.pilot ? `<button data-go="consent">${esc(T("consentTitle"))}</button>` : ""}</div>${partners()}`;
+}
+function vLesson(mi, ci) {
+  const m = M[mi], d = L(m), n = d.cards.length;
+  log({ev:"card", m:m.id, c:ci+1});
+  return `<div style="--mc:${m.color};display:flex;flex-direction:column;flex:1">${bar(d.title, "home", m.color)}
+  <div class="fig">${PIC(m.pics[ci], m.color)}</div>
+  <div class="dots">${d.cards.map((_,i) => `<b class="${i<=ci?"on":""}"></b>`).join("")}</div>
+  <div class="pad" style="flex:1"><p class="txt">${esc(d.cards[ci])}</p>${listenBtn(`${m.id}-c${ci+1}`, d.cards[ci])}</div>
+  <div class="nav"><button class="btn g" data-go="${ci ? `${m.id}-c${ci}` : "home"}">${esc(T("back"))}</button>
+  <button class="btn" data-go="${ci < n-1 ? `${m.id}-c${ci+2}` : `${m.id}-q1`}">${esc(ci < n-1 ? T("next") : T("startQuiz"))}</button></div></div>`;
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function vQuiz(mi, qi) {
+  const m = M[mi], d = L(m);
+  if (!QZ || QZ.mi !== mi || qi === 0 && QZ.ans.length >= d.quiz.length || QZ.ans.length < qi) { QZ = {mi, ans:[], order:d.quiz.map(q => shuffle(q.o.map((_,i)=>i)))}; qi = 0; }
+  const q = d.quiz[qi], ord = QZ.order[qi], picked = QZ.ans[qi], done = picked != null;
+  const say = q.q + " " + ord.map((oi,k) => `${k+1}. ${q.o[oi]}`).join(". ");
+  const opts = ord.map((oi,k) => { let c = ""; if (done) { if (oi === q.a) c = "ok"; else if (oi === picked) c = "bad"; }
+    return `<button class="opt ${c}" data-pick="${oi}" ${done?"disabled":""}><em>${k+1}</em><span>${esc(q.o[oi])}</span></button>`; }).join("");
+  const fb = done ? `<div class="fb ${picked===q.a?"ok":"bad"}" role="status"><b>${esc(picked===q.a ? T("correct") : T("wrong"))}</b>${esc(q.e)}</div>` : "";
+  const last = qi === d.quiz.length-1;
+  return `<div style="--mc:${m.color};display:flex;flex-direction:column;flex:1">${bar(d.title, `${m.id}-c${d.cards.length}`, m.color)}
+  <div class="pad" style="flex:1"><div class="qn">${esc(T("question"))} ${qi+1} ${esc(T("of"))} ${d.quiz.length}</div>
+  <p class="q">${esc(q.q)}</p><div class="opts">${opts}</div>${fb}${listenBtn(`${m.id}-q${qi+1}`, say)}</div>
+  <div class="nav"><button class="btn g" data-go="home">${esc(T("home"))}</button>
+  <button class="btn" ${done?"":"disabled"} data-go="${last ? `${m.id}-done` : `${m.id}-q${qi+2}`}">${esc(last ? T("finish") : T("next"))}</button></div></div>`;
+}
+function ring(score, n, c) {
+  const r = 70, L2 = 2*Math.PI*r, seg = L2/n;
+  return `<svg viewBox="0 0 180 180" aria-hidden="true">${Array.from({length:n}, (_,i) => `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${i<score?c:"var(--line)"}" stroke-width="18" stroke-dasharray="${seg-10} ${L2-seg+10}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 90 90)"/>`).join("")}
+  <circle cx="90" cy="90" r="52" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 6"/><text x="90" y="104" text-anchor="middle" font-size="40" font-weight="800" fill="currentColor">${score}/${n}</text></svg>`;
+}
+function vDone(mi) {
+  const m = M[mi], d = L(m);
+  if (!QZ || QZ.mi !== mi || QZ.ans.length < d.quiz.length) { location.hash = `${m.id}-q1`; return ""; }
+  const sc = QZ.ans.filter((a,i) => a === d.quiz[i].a).length;
+  if (!QZ.logged) { QZ.logged = 1; const p = S.prog[m.id] || {}; p.best = Math.max(p.best ?? 0, sc); p.tries = (p.tries||0)+1; S.prog[m.id] = p; save();
+    log({ev:"quiz_done", m:m.id, score:sc, of:d.quiz.length}); }
+  const nx = M[mi+1];
+  return `<div style="--mc:${m.color};display:flex;flex-direction:column;flex:1">${bar(d.title, "home", m.color)}
+  <div class="res" style="color:${m.color}">${ring(sc, d.quiz.length, m.color)}<h2 style="color:var(--ink)">${esc(T("score"))}</h2><p style="color:var(--ink)">${esc(sc === d.quiz.length ? T("great") : T("ok"))}</p></div>
+  <div class="stack">${nx ? `<button class="btn" style="background:${nx.color}" data-go="${nx.id}-c1">${esc(T("next"))}: ${esc(L(nx).title)}</button>` : ""}
+  <a class="btn g" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)" href="${esc(booklet())}" rel="noreferrer" target="_blank" data-learn="booklet-${m.id}">${esc(T("readMore"))} ↗</a>
+  <button class="btn g" data-go="${m.id}-q1" data-reset>${esc(T("retry"))}</button><button class="btn g" data-go="home">${esc(T("home"))}</button></div></div>`;
+}
+function vHelp() {
+  log({ev:"help_open"});
+  const row = h => { const href = h.href || `tel:${h.tel || h.num}`;
+    return `<a class="hrow ${h.hi?"hw":""}" href="${esc(href)}" data-tel="${esc(h.num)}" ${h.href?'rel="noreferrer" target="_blank"':""}><span class="n">${esc(h.num)}</span><span><b>${esc(h[S.lang][0])}</b><span>${esc(h[S.lang][1])}</span></span></a>`; };
+  const links = C.learn.map(k => { const u = typeof k.href === "string" ? k.href : k.href[S.lang];
+    return `<a class="lrow" href="${esc(u)}" rel="noreferrer" target="_blank" data-learn="${esc(k.en)}">${esc(k[S.lang])}<span aria-hidden="true">↗</span></a>`; }).join("");
+  return bar(T("help"), "home", "#c62828") + `<div class="pad"><h2>${esc(T("helpTitle"))}</h2><div class="hl">${C.help.map(row).join("")}</div>
+  <p class="note">${esc(T("helpNote"))}</p>
+  <h2 style="margin-top:26px">${esc(T("learnMore"))}</h2><div class="ll">${links}</div><p class="note">${esc(T("needsNet"))}</p></div>`;
+}
+const booklet = () => C.learn[0].href[S.lang || "en"];
+function vAdmin() {
+  const rows = M.map(m => { const q = S.log.filter(e => e.ev === "pick" && e.m === m.id), dn = S.log.filter(e => e.ev === "quiz_done" && e.m === m.id);
+    const pc = q.length ? Math.round(100*q.filter(e => e.ok).length/q.length) : "-";
+    return `<tr><td>${esc(m.id)}</td><td class="r">${dn.length}</td><td class="r">${q.length}</td><td class="r">${pc}${q.length?"%":""}</td></tr>`; }).join("");
+  return bar("Facilitator", "home") + `<div class="pad"><h2>Pilot data on this phone</h2>
+  <p style="font-size:15px">Device ID <b>${esc(S.sid)}</b> · code <b>${esc(S.code||"none")}</b> · consent <b>${esc(S.consent||"not asked")}</b><br>
+  ${S.log.length} events stored · ${S.queue.length} waiting to send · endpoint ${CONFIG.endpoint ? "set" : "not set"}</p>
+  <table><thead><tr><th>Lesson</th><th class="r">Quizzes</th><th class="r">Answers</th><th class="r">Correct</th></tr></thead><tbody>${rows}</tbody></table>
+  <p style="font-size:15px;margin-top:14px">Survey on this phone: baseline ${S.sv.base.done ? S.sv.base.score+"/"+nK : (S.sv.base.skipped ? "skipped" : "not done")} · endline ${S.sv.end.done ? S.sv.end.score+"/"+nK : "not done"} · <button class="btn g" style="height:40px;font-size:14px" data-go="end">Open endline</button></p>
+  <label for="csv">CSV export</label><textarea id="csv" readonly>${esc(csv())}</textarea>
+  <div class="row"><button class="btn" data-act="copy">Copy CSV</button><button class="btn" data-act="dl">Download CSV</button>${CONFIG.endpoint?'<button class="btn" data-act="send">Send now</button>':""}<button class="btn g" data-act="clear">Clear pilot data</button></div></div>`;
+}
+function csv() {
+  const cols = ["ts","sid","code","lang","ev","phase","item","ans","m","c","q","pick","ok","score","of","conf"];
+  return [cols.join(",")].concat(S.log.map(e => cols.map(k => { const v = e[k] ?? ""; return /[",\n]/.test(v) ? `"${String(v).replace(/"/g,'""')}"` : v; }).join(","))).join("\n");
+}
+
+
+// ---------- baseline / endline survey ----------
+const SV = window.SURVEY, U = k => SV.ui[S.lang || "en"][k];
+const svItems = ph => SV.items.filter(it => !it.phase || it.phase === ph);
+function svScore(ph) { return SV.items.filter(it => it.type === "mcq").reduce((n,it) => n + (S.sv[ph].ans[it.id] === it.a ? 1 : 0), 0); }
+const nK = SV.items.filter(it => it.type === "mcq").length;
+const allDone = () => M.every(m => S.prog[m.id] && S.prog[m.id].best != null);
+function vSvIntro(ph) {
+  return bar(U(ph+"Title"), ph === "base" ? "consent" : "home") + `<div class="card"><h2>${esc(U(ph+"Title"))}</h2><p>${esc(U(ph+"Intro"))}</p>${listenBtn(ph+"-intro", U(ph+"Intro"))}</div>
+  <div class="stack"><button class="btn" data-go="${ph}-1">${esc(U("begin"))}</button>${ph === "base" ? `<button class="btn g" data-svskip="1">${esc(U("skip"))}</button>` : ""}</div>`;
+}
+function vSvItem(ph, i) {
+  const its = svItems(ph), it = its[i], d = it[S.lang], cur = S.sv[ph].ans[it.id];
+  let body = "", say = d.q;
+  if (it.type === "mcq") {
+    const ord = d.o.map((_,j) => j).concat([-1]); // fixed order, same at baseline and endline
+    say += " " + ord.map((oi,n) => `${n+1}. ${oi < 0 ? U("dk") : d.o[oi]}`).join(". ");
+    body = `<div class="opts">${ord.map((oi,n) => `<button class="opt ${oi<0?"dk":""} ${cur===oi?"on":""}" data-sv="${oi}"><em>${n+1}</em><span>${esc(oi < 0 ? U("dk") : d.o[oi])}</span></button>`).join("")}</div>`;
+  } else if (it.type === "scale") {
+    say += " 1 " + d.lo + ", 5 " + d.hi;
+    body = `<div class="sbtn">${[1,2,3,4,5].map(v => `<button class="${cur===v?"on":""}" data-sv="${v}" aria-label="${v}">${v}</button>`).join("")}</div><div class="ends"><span>1 · ${esc(d.lo)}</span><span>${esc(d.hi)} · 5</span></div>`;
+  } else {
+    say += " " + d.o.map((o,n) => `${n+1}. ${o}`).join(". ");
+    body = `<div class="opts">${d.o.map((o,n) => `<button class="opt ${cur===n?"on":""}" data-sv="${n}"><em>${n+1}</em><span>${esc(o)}</span></button>`).join("")}</div>`;
+  }
+  return `<div style="display:flex;flex-direction:column;flex:1">${bar(U(ph+"Title"), i ? `${ph}-${i}` : ph)}
+  <div class="dots">${its.map((_,n) => `<b class="${n<=i?"on":""}" style="--mc:var(--brand);width:14px"></b>`).join("")}</div>
+  <div class="pad" style="flex:1"><div class="qn">${esc(U("item"))} ${i+1} / ${its.length}</div><p class="q">${esc(d.q)}</p>${body}${listenBtn(`sv-${it.id}`, say)}</div></div>`;
+}
+function vSvDone(ph) {
+  const sc = svScore(ph);
+  if (!S.sv[ph].done) { S.sv[ph].done = true; S.sv[ph].score = sc; save();
+    const conf = ["C1","C2","C3"].reduce((n,k) => n + (S.sv[ph].ans[k] || 0), 0);
+    log({ev:"survey_done", phase:ph, score:sc, of:nK, conf}); }
+  const cmp = ph === "end" && S.sv.base.done ? `<div class="cmp"><div><b>${S.sv.base.score}/${nK}</b><span>${esc(U("before"))}</span></div><div><b style="color:var(--brand)">${sc}/${nK}</b><span>${esc(U("now"))}</span></div></div>` : "";
+  return bar(U(ph+"Title"), "home") + `<div class="res"><h2>${esc(U("thanks"))}</h2>${ph === "base" ? `<p>${esc(U("thanksBase"))}</p>` : ""}${cmp}</div>
+  <div class="stack">${ph === "base" ? `<button class="btn" style="background:${M[0].color}" data-go="m1-c1">1. ${esc(L(M[0]).title)}</button>` : ""}<button class="btn g" data-go="home">${esc(T("home"))}</button></div>`;
+}
+
+// ---------- router ----------
+function render() {
+  stopAudio(); curBtn = null;
+  let h = location.hash.slice(1);
+  if (!S.lang && h !== "admin") h = "lang";
+  else if (CONFIG.pilot && !S.consent && !["lang","consent","admin","help"].includes(h)) h = "consent";
+  else if (!S.sv.base.done && !S.sv.base.skipped && !/^(base|consent|lang|admin|help)/.test(h)) h = "base";
+  if (!h) h = "home";
+  let out = "", mt;
+  document.documentElement.lang = S.lang || "en";
+  if (h === "lang") out = vLang();
+  else if (h === "consent") out = vConsent();
+  else if (h === "help") out = vHelp();
+  else if (h === "admin") out = vAdmin();
+  else if (mt = h.match(/^(base|end)(?:-(\d+|done))?$/)) { const ph = mt[1]; if (!mt[2]) out = vSvIntro(ph); else if (mt[2] === "done") out = vSvDone(ph); else out = vSvItem(ph, Math.min(+mt[2]-1, svItems(ph).length-1)); }
+  else if (mt = h.match(/^m(\d)-(c|q)(\d)$/)) { const mi = +mt[1]-1, i = +mt[3]-1; if (M[mi]) out = mt[2] === "c" ? vLesson(mi, Math.min(i, L(M[mi]).cards.length-1)) : vQuiz(mi, Math.min(i, L(M[mi]).quiz.length-1)); }
+  else if (mt = h.match(/^m(\d)-done$/)) { if (M[+mt[1]-1]) out = vDone(+mt[1]-1); }
+  if (!out && h !== "home" && !/done$/.test(h)) out = vHome();
+  if (!out && h === "home") out = vHome();
+  if (out) { app.innerHTML = out; window.scrollTo(0,0); }
+}
+window.addEventListener("hashchange", render);
+
+let taps = 0, tapT;
+app.addEventListener("click", ev => {
+  const t = ev.target.closest("button,a,#brand"); if (!t) return;
+  if (t.id === "brand") { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 2500); if (taps >= 5) { taps = 0; location.hash = "admin"; } return; }
+  if (t.dataset.exit != null) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S))); } catch(e) {} location.hash = ""; return; }
+  if (t.dataset.tel) { log({ev:"call_tap", q:t.dataset.tel}); return; }
+  if (t.dataset.learn) { log({ev:"learn_tap", q:t.dataset.learn}); return; }
+  if (t.dataset.lang) { S.lang = t.dataset.lang; save(); location.hash = CONFIG.pilot && !S.consent ? "consent" : "home"; return; }
+  if (t.dataset.consent) { const c = document.getElementById("code"); S.code = c ? c.value.trim().slice(0,12) : ""; S.consent = t.dataset.consent; save();
+    if (S.consent === "yes") log({ev:"consent"}); location.hash = S.sv.base.done ? "home" : "base"; return; }
+  if (t.dataset.say) { play(t, t.dataset.say, t.dataset.text); return; }
+  if (t.dataset.pick != null && QZ) { const mt = location.hash.match(/^#m(\d)-q(\d)$/); if (!mt) return;
+    const qi = +mt[2]-1, q = L(M[QZ.mi]).quiz[qi], pk = +t.dataset.pick; QZ.ans[qi] = pk;
+    log({ev:"pick", m:M[QZ.mi].id, q:qi+1, pick:pk, ok:pk === q.a ? 1 : 0}); render(); return; }
+  if (t.dataset.svskip) { S.sv.base.skipped = true; save(); log({ev:"survey_skip", phase:"base"}); location.hash = "home"; return; }
+  if (t.dataset.sv != null) { const mt = location.hash.match(/^#(base|end)-(\d+)$/); if (!mt) return;
+    const ph = mt[1], i = +mt[2]-1, its = svItems(ph), it = its[i], v = +t.dataset.sv;
+    if (S.sv[ph].done) return;
+    S.sv[ph].ans[it.id] = v; save();
+    log({ev:"survey", phase:ph, item:it.id, ans:it.type === "scale" ? v : v + 1, ok:it.type === "mcq" ? (v === it.a ? 1 : 0) : ""});
+    t.classList.add("on"); setTimeout(() => { location.hash = i < its.length-1 ? `${ph}-${i+2}` : `${ph}-done`; }, 220); return; }
+  if (t.dataset.reset != null) QZ = null;
+  if (t.dataset.act === "copy") { const a = document.getElementById("csv"); try { navigator.clipboard.writeText(a.value).then(() => toast("Copied"), () => { a.select(); toast("Select all and copy"); }); } catch(e) { a.select(); } return; }
+  if (t.dataset.act === "dl") { try { const u = URL.createObjectURL(new Blob([csv()], {type:"text/csv"})); const a = document.createElement("a"); a.href = u; a.download = `cybersafelanka-${S.sid}.csv`; document.body.appendChild(a); a.click(); a.remove(); } catch(e) { toast("Download not allowed here. Use Copy."); } return; }
+  if (t.dataset.act === "send") { send(); toast("Sending…"); return; }
+  if (t.dataset.act === "clear") { if (t.dataset.sure) { S.log = []; S.queue = []; save(); render(); } else { t.dataset.sure = 1; t.textContent = "Tap again to clear"; } return; }
+  if (t.dataset.go != null) { const g = t.dataset.go; if (location.hash.slice(1) === g) render(); else location.hash = g; }
+});
+// Quick exit: leave the page entirely (works in the hosted app)
+document.addEventListener("click", ev => { const a = ev.target.closest("[data-exit]"); if (a && window.top === window) { ev.preventDefault(); location.replace(CONFIG.exitUrl); } });
+
+render();
+if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && window.top === window) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch(e) {} }
+send();
+}
+</script>
+</body>
+</html>

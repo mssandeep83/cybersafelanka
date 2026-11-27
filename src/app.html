@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5cad">
+<title>CyberSafeLanka</title>
+<!--PWA-->
+<style>
+/* VOICE everyday, warm and plain: a friend on the bus, not a lecture
+   IDEA a handloom swatch book: each lesson is a woven, stitched fabric swatch
+   PICTURE one simple woven-ground illustration per card, large above the words
+   COLOUR white ground, signal blue #0b5cad leads, gold heart accent, one colour per lesson
+   TYPE the phone's own Sinhala/Tamil/Latin system fonts, nothing to download
+   LAYOUT one column, phone first: bar, picture, words, big buttons at thumb height */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d13);--ink:light-dark(#1d1218,#f6eef2);--soft:light-dark(#6e5a64,#c7b4bd);--surf:light-dark(#faf2f6,#24161e);--line:light-dark(#ecd9e2,#3c2833);--brand:#0b5cad;--gold:#f2b01e;--ok:light-dark(#1b7f3b,#5fd08a);--bad:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN","Noto Sans Tamil","Latha","Tamil Sangam MN",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
+.bar .t{flex:1;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:#fff}
+.ib svg{width:24px;height:24px}
+.exit{font-size:14px;font-weight:700;background:#fff;color:var(--brand);border-radius:22px;padding:0 14px;height:40px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.hero{background:var(--brand);color:#fff;padding:22px 18px 26px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(30px,9vw,38px);line-height:1.05;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;font-size:17px;opacity:.92;max-width:60%}
+.hero svg.spool{position:absolute;right:6px;bottom:-6px;width:150px;height:130px}
+.hero .lchip{margin-top:14px;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:600}
+.pad{padding:18px 16px}
+h2{font-size:22px;margin:4px 0 12px;line-height:1.2}
+.mods{display:grid;gap:14px}
+.mod{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;text-align:start;padding:12px;border-radius:16px;background:var(--surf);position:relative;width:100%}
+.mod::after{content:"";position:absolute;inset:5px;border:2px dashed var(--line);border-radius:12px;pointer-events:none}
+.mod .sw{height:80px;border-radius:10px;overflow:hidden}
+.mod .sw svg{width:100%;height:100%;display:block}
+.mod b{display:block;font-size:18px;line-height:1.25}
+.mod span{display:block;font-size:15px;color:var(--soft);line-height:1.35}
+.mod i{font-style:normal;display:inline-block;margin-top:6px;font-size:14px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--bg)}
+.mod i.dn{background:var(--ok);color:var(--bg)}
+.helpbtn{margin-top:16px;width:100%;display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#c62828;color:#fff;font-weight:700;font-size:19px;text-align:start}
+.helpbtn svg{width:34px;height:34px;flex:none}
+.foot{padding:8px 16px 28px;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot button{text-decoration:underline;font-size:14px;color:var(--soft);min-height:44px}
+.fig{background:var(--surf);aspect-ratio:16/10;max-height:42vh;width:100%}
+.fig svg{width:100%;height:100%;display:block}
+.dots{display:flex;gap:6px;justify-content:center;padding:12px 0 0}
+.dots b{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.dots b.on{background:var(--mc,var(--brand))}
+.txt{font-size:21px;line-height:1.55;margin:10px 0 0;flex:1}
+.lis{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border-radius:24px;border:2px solid var(--mc,var(--brand));color:var(--mc,var(--brand));font-weight:700;font-size:17px;margin-top:14px}
+.lis svg{width:24px;height:24px}
+.lis.on{background:var(--mc,var(--brand));color:#fff}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:14px 16px 22px;margin-top:auto;position:sticky;bottom:0;background:var(--bg)}
+.btn{height:56px;border-radius:28px;font-weight:700;font-size:18px;background:var(--mc,var(--brand));color:#fff;padding:0 16px}
+.btn.g{background:var(--surf);color:var(--ink)}
+.btn:disabled{opacity:.4}
+.qn{font-size:15px;color:var(--soft);font-weight:600}
+.q{font-size:21px;line-height:1.45;margin:6px 0 12px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px;line-height:1.4;min-height:56px;display:flex;gap:12px;align-items:center}
+.opt em{font-style:normal;flex:none;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--surf);font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.ok em{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt.bad em{background:var(--bad);color:var(--bg)}
+.fb{margin-top:14px;margin-bottom:6px;padding:14px 16px;border-radius:14px;background:var(--surf);font-size:18px;line-height:1.5}
+.fb b{display:block;font-size:20px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.res{text-align:center;padding:26px 16px 8px}
+.res svg{width:180px;height:180px}
+.res h2{font-size:30px;margin:10px 0 6px}
+.res p{font-size:19px;margin:0 auto;max-width:28em}
+.stack{display:grid;gap:10px;padding:18px 16px 26px}
+.lang{display:grid;gap:14px;padding:6px 16px 30px}
+.lang button{height:76px;border-radius:18px;background:var(--surf);font-size:28px;font-weight:700;position:relative}
+.lang button::after{content:"";position:absolute;inset:6px;border:2px dashed var(--line);border-radius:13px}
+.prompt{padding:18px 16px 8px;font-size:18px;line-height:1.5;color:var(--soft)}
+.card{background:var(--surf);border-radius:16px;padding:18px 16px;margin:16px}
+.card p{margin:8px 0 0}
+label{display:block;font-size:16px;font-weight:600;margin-top:16px}
+input{width:100%;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:18px;margin-top:6px}
+.hl{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--surf);text-decoration:none;color:inherit}
+.hrow .n{font-size:28px;font-weight:800;color:var(--bg);background:#c62828;border-radius:12px;min-width:86px;text-align:center;padding:8px 6px;white-space:nowrap}
+.hrow b{display:block;font-size:18px;line-height:1.3}
+.hrow span{display:block;font-size:15px;color:var(--soft);line-height:1.35}
+.hrow.hw{background:color-mix(in srgb,var(--brand) 12%,var(--bg));border:2px solid var(--brand)}
+.hrow.hw .n{background:var(--brand);font-size:20px;min-width:120px}
+.hrow .n{font-variant-numeric:tabular-nums}
+.ll{display:grid;gap:8px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border-radius:14px;background:var(--surf);color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.lrow span{color:var(--brand);font-size:20px}
+.pof{grid-column:1/-1;text-align:center;font-size:15px;color:var(--soft)}
+.pof a{color:var(--brand);font-weight:700}
+.note{font-size:16px;color:var(--soft);margin:14px 2px 0}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 16px 30px;border-top:2px dashed var(--line);margin-top:4px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pc small{font-size:13px;color:var(--soft);line-height:1.25;min-height:2.5em;display:flex;align-items:flex-end}
+.pc img{max-width:100%;height:44px;object-fit:contain;background:#fff;border-radius:8px;padding:4px 6px}
+.pc b{font-size:15px;line-height:1.25;min-height:44px;display:flex;align-items:center}
+.foot{padding-bottom:4px}
+.sbtn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sbtn button{height:60px;border-radius:14px;border:2px solid var(--line);font-size:22px;font-weight:700;background:var(--bg)}
+.sbtn button.on,.opt.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--bg))}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-top:6px}
+.opt.dk{border-style:dashed;color:var(--soft)}
+.cmp{display:flex;justify-content:center;gap:28px;margin:18px 0 0}
+.cmp div{text-align:center}.cmp b{display:block;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}.cmp span{font-size:16px;color:var(--soft)}
+.endbtn{width:100%;margin:0 0 16px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--brand);color:#fff;font-weight:700;font-size:19px;text-align:start}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:16px;max-width:min(92vw,480px);z-index:20;display:none}
+.toast.on{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+textarea{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.row .btn{height:48px;font-size:16px}
+@media(prefers-reduced-motion:no-preference){.fig svg{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/*CONTENT*/</script>
+<script>/*PICS*/</script>
+<script>/*SURVEY*/</script>
+<script>
+{
+// ---------- Settings for the pilot (edit these before hosting) ----------
+const CONFIG = {
+  pilot: true,            // show the consent screen and log anonymous quiz results
+  endpoint: "",           // optional: URL that accepts POSTed JSON (e.g. a Google Apps Script web app)
+  recorded: [],           // languages that have recorded audio in audio/<lang>/<key>.mp3, e.g. ["si","ta"]
+  exitUrl: "https://www.google.com/search?q=weather+colombo",
+  // Logos: put image files in logos/ with these names. Until a file is there, the name shows as text.
+  partners: [
+    {role:"lead",    name:"UNSW Sydney",         logo:"logos/unsw.png"},
+    {role:"partner", name:"LK Foundation",       logo:"logos/lk-foundation.png"},
+    {role:"funder",  name:"Sasakawa Peace Foundation", logo:"logos/sasakawa.png"}
+  ]
+};
+const ROLE = {
+  en:{lead:"Developed by", partner:"Implementation partner", funder:"Funded by"},
+  si:{lead:"සංවර්ධනය කළේ", partner:"ක්‍රියාත්මක කිරීමේ හවුල්කරු", funder:"අරමුදල් සපයන්නේ"},
+  ta:{lead:"உருவாக்கியது", partner:"செயல்படுத்தும் கூட்டாளர்", funder:"நிதியுதவி"}
+};
+const partners = () => `<footer class="pt"><div class="pof"><a href="https://www.hithawathi.lk/" rel="noreferrer" target="_blank">${esc(T("partOf"))} ↗</a></div>${CONFIG.partners.map(p => `<div class="pc"><small>${esc(ROLE[S.lang||"en"][p.role])}</small>
+  <img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b hidden>${esc(p.name)}</b></div>`).join("")}</footer>`;
+const C = window.CONTENT, M = C.modules, KEY = "cybersafelanka.v1";
+const ICON = {
+  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="currentColor"/></svg>',
+  spk:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
+  tel:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>'
+};
+const SPOOL = '<svg class="spool" viewBox="0 0 150 130" aria-hidden="true"><circle cx="96" cy="70" r="58" fill="rgba(255,255,255,.08)"/><path d="M46 52 a72 72 0 0 1 100 0" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><path d="M64 70 a46 46 0 0 1 64 0" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><path d="M96 126 q-32 -20 -32 -38 q0 -15 15 -15 q11 0 17 10 q6 -10 17 -10 q15 0 15 15 q0 18 -32 38z" fill="#f2b01e"/></svg>';
+
+// ---------- state ----------
+let S = {lang:null, consent:null, code:"", sid:"", prog:{}, log:[], queue:[], sv:{base:{ans:{}}, end:{ans:{}}}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
+if (!S.sv || !S.sv.base) S.sv = {base:{ans:{}}, end:{ans:{}}};
+if (!S.sid) S.sid = Math.random().toString(36).slice(2,10);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+save();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T = k => C.ui[S.lang || "en"][k];
+const L = m => m[S.lang || "en"];
+const app = document.getElementById("app");
+let QZ = null; // current quiz: {mi, order:[[optIdx...]...], ans:[]}
+
+// ---------- pilot logging ----------
+function log(ev) {
+  if (!CONFIG.pilot || S.consent !== "yes") return;
+  const e = Object.assign({sid:S.sid, code:S.code, lang:S.lang, ts:new Date().toISOString()}, ev);
+  S.log.push(e); S.queue.push(e); save(); send();
+}
+function send() {
+  if (!CONFIG.endpoint || !S.queue.length || navigator.onLine === false) return;
+  const batch = S.queue.slice();
+  fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({events:batch})})
+    .then(() => { S.queue = S.queue.slice(batch.length); save(); }).catch(() => {});
+}
+window.addEventListener("online", send);
+
+// ---------- audio: recorded file first, then the phone's own voice ----------
+let curAudio = null, curBtn = null;
+const LANGTAG = {en:"en", si:"si", ta:"ta"};
+function voiceFor(l) {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const m = vs.filter(v => v.lang.toLowerCase().replace("_","-").startsWith(LANGTAG[l]));
+  if (l === "en") return m.find(v => /en-(in|lk|gb)/i.test(v.lang)) || m[0];
+  return m[0];
+}
+if (window.speechSynthesis) speechSynthesis.getVoices();
+function setBtn(on) { if (curBtn) { curBtn.classList.toggle("on", on); curBtn.innerHTML = (on ? ICON.stop : ICON.spk) + esc(on ? T("stop") : T("listen")); } }
+function stopAudio() {
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e) {}
+  setBtn(false);
+}
+function tts(text) {
+  const v = voiceFor(S.lang);
+  if (!window.speechSynthesis || (!v && S.lang !== "en")) { toast(T("noVoice")); setBtn(false); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = {en:"en-IN", si:"si-LK", ta:"ta-LK"}[S.lang]; if (v) u.voice = v; u.rate = .9;
+  u.onend = u.onerror = () => setBtn(false);
+  speechSynthesis.speak(u); setBtn(true);
+}
+function play(btn, key, text) {
+  const was = btn === curBtn && btn.classList.contains("on");
+  stopAudio(); curBtn = btn;
+  if (was) return;
+  if (CONFIG.recorded.includes(S.lang)) {
+    const a = new Audio(`audio/${S.lang}/${key}.mp3`); let fell = false;
+    const fall = () => { if (fell || curAudio !== a) return; fell = true; curAudio = null; tts(text); };
+    curAudio = a; a.onended = () => setBtn(false); a.onerror = fall;
+    a.play().then(() => setBtn(true)).catch(fall);
+  } else tts(text);
+}
+let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 4000); }
+
+// ---------- building blocks ----------
+const bar = (title, backTo, color) => `<div class="bar" style="${color?`background:${color}`:""}">
+  ${backTo ? `<button class="ib" data-go="${backTo}" aria-label="${esc(T("back"))}">${ICON.back}</button>` : ""}
+  <div class="t">${esc(title)}</div>
+  <a class="exit" href="${esc(CONFIG.exitUrl)}" rel="noreferrer" data-exit>${esc(T("quickExit"))}</a></div>`;
+const listenBtn = (key, text) => `<button class="lis" data-say="${key}" data-text="${esc(text)}">${ICON.spk}${esc(T("listen"))}</button>`;
+const best = id => (S.prog[id] && S.prog[id].best);
+
+// ---------- views ----------
+function vLang() {
+  return `<div class="hero"><h1>CyberSafeLanka</h1><p>සයිබර් ආරක්ෂාව · இணையப் பாதுகாப்பு · Cyber safety</p>${SPOOL}</div>
+  <div class="prompt">භාෂාව තෝරන්න · மொழியைத் தேர்ந்தெடுக்கவும் · Choose your language</div>
+  <div class="lang">${["si","ta","en"].map(l => `<button data-lang="${l}" lang="${l}">${esc(C.ui[l].lang)}</button>`).join("")}</div>${partners()}`;
+}
+function vConsent() {
+  return bar(T("consentTitle"), "lang") + `<div class="card"><h2>${esc(T("consentTitle"))}</h2><p>${esc(T("consentBody"))}</p>
+   ${listenBtn("consent", T("consentBody"))}
+   <label for="code">${esc(T("code"))}</label><input id="code" inputmode="text" autocomplete="off" maxlength="12" value="${esc(S.code)}"></div>
+   <div class="stack"><button class="btn" data-consent="yes">${esc(T("agree"))}</button><button class="btn g" data-consent="no">${esc(T("noShare"))}</button></div>`;
+}
+function vHome() {
+  const mods = M.map((m,i) => { const b = best(m.id), d = L(m);
+    return `<button class="mod" data-go="${m.id}-c1" style="--mc:${m.color}"><div class="sw">${PIC(m.pics[0], m.color)}</div>
+    <div><b>${i+1}. ${esc(d.title)}</b><span>${esc(d.sub)}</span>
+    <i class="${b!=null?"dn":""}">${b!=null ? `✓ ${esc(T("best"))} ${b}/${d.quiz.length}` : `5 ${esc(T("min"))}`}</i></div></button>`; }).join("");
+  return `<div class="hero"><h1 id="brand">CyberSafeLanka</h1><p>${esc(T("appSub"))}</p><button class="lchip" data-go="lang">${esc(T("changeLang"))}: ${esc(T("lang"))}</button>${SPOOL}</div>
+  <div class="pad">${allDone() && !S.sv.end.done ? `<button class="endbtn" data-go="end"><span>${esc(U("endTitle"))}</span></button>` : ""}${!S.sv.base.done ? `<button class="endbtn" style="background:var(--surf);color:var(--ink)" data-go="base"><span>${esc(U("baseTitle"))}</span></button>` : ""}<h2>${esc(T("modules"))}</h2><div class="mods">${mods}</div>
+  <button class="helpbtn" data-go="help">${ICON.tel}<span>${esc(T("helpTitle"))}</span></button></div>
+  <div class="foot"><span>v1 pilot</span>${CONFIG.pilot ? `<button data-go="consent">${esc(T("consentTitle"))}</button>` : ""}</div>${partners()}`;
+}
+function vLesson(mi, ci) {
+  const m = M[mi], d = L(m), n = d.cards.length;
+  log({ev:"card", m:m.id, c:ci+1});
+  return `<div style="--mc:${m.color};display:flex;flex-direction:column;flex:1">${bar(d.title, "home", m.color)}
+  <div class="fig">${PIC(m.pics[ci], m.color)}</div>
+  <div class="dots">${d.cards.map((_,i) => `<b class="${i<=ci?"on":""}"></b>`).join("")}</div>
+  <div class="pad" style="flex:1"><p class="txt">${esc(d.cards[ci])}</p>${listenBtn(`${m.id}-c${ci+1}`, d.cards[ci])}</div>
+  <div class="nav"><button class="btn g" data-go="${ci ? `${m.id}-c${ci}` : "home"}">${esc(T("back"))}</button>
+  <button class="btn" data-go="${ci < n-1 ? `${m.id}-c${ci+2}` : `${m.id}-q1`}">${esc(ci < n-1 ? T("next") : T("startQuiz"))}</button></div></div>`;
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function vQuiz(mi, qi) {
+  const m = M[mi], d = L(m);
+  if (!QZ || QZ.mi !== mi || qi === 0 && QZ.ans.length >= d.quiz.length || QZ.ans.length < qi) { QZ = {mi, ans:[], order:d.quiz.map(q => shuffle(q.o.map((_,i)=>i)))}; qi = 0; }
+  const q = d.quiz[qi], ord = QZ.order[qi], picked = QZ.ans[qi], done = picked != null;
+  const say = q.q + " " + ord.map((oi,k) => `${k+1}. ${q.o[oi]}`).join(". ");
+  const opts = ord.map((oi,k) => { let c = ""; if (done) { if (oi === q.a) c = "ok"; else if (oi === picked) c = "bad"; }
+    return `<button class="opt ${c}" data-pick="${oi}" ${done?"disabled":""}><em>${k+1}</em><span>${esc(q.o[oi])}</span></button>`; }).join("");
+  const fb = done ? `<div class="fb ${picked===q.a?"ok":"bad"}" role="status"><b>${esc(picked===q.a ? T("correct") : T("wrong"))}</b>${esc(q.e)}</div>` : "";
+  const last = qi === d.quiz.length-1;
+  return `<div style="--mc:${m.color};display:flex;flex-direction:column;flex:1">${bar(d.title, `${m.id}-c${d.cards.length}`, m.color)}
+  <div class="pad" style="flex:1"><div class="qn">${esc(T("question"))} ${qi+1} ${esc(T("of"))} ${d.quiz.length}</div>
+  <p class="q">${esc(q.q)}</p><div class="opts">${opts}</div>${fb}${listenBtn(`${m.id}-q${qi+1}`, say)}</div>
+  <div class="nav"><button class="btn g" data-go="home">${esc(T("home"))}</button>
+  <button class="btn" ${done?"":"disabled"} data-go="${last ? `${m.id}-done` : `${m.id}-q${qi+2}`}">${esc(last ? T("finish") : T("next"))}</button></div></div>`;
+}
+function ring(score, n, c) {
+  const r = 70, L2 = 2*Math.PI*r, seg = L2/n;
+  return `<svg viewBox="0 0 180 180" aria-hidden="true">${Array.from({length:n}, (_,i) => `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${i<score?c:"var(--line)"}" stroke-width="18" stroke-dasharray="${seg-10} ${L2-seg+10}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 90 90)"/>`).join("")}
+  <circle cx="90" cy="90" r="52" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 6"/><text x="90" y="104" text-anchor="middle" font-size="40" font-weight="800" fill="currentColor">${score}/${n}</text></svg>`;
+}
+function vDone(mi) {
+  const m = M[mi], d = L(m);
+  if (!QZ || QZ.mi !== mi || QZ.ans.length < d.quiz.length) { location.hash = `${m.id}-q1`; return ""; }
+  const sc = QZ.ans.filter((a,i) => a === d.quiz[i].a).length;
+  if (!QZ.logged) { QZ.logged = 1; const p = S.prog[m.id] || {}; p.best = Math.max(p.best ?? 0, sc); p.tries = (p.tries||0)+1; S.prog[m.id] = p; save();
+    log({ev:"quiz_done", m:m.id, score:sc, of:d.quiz.length}); }
+  const nx = M[mi+1];
+  return `<div style="--mc:${m.color};display:flex;flex-direction:column;flex:1">${bar(d.title, "home", m.color)}
+  <div class="res" style="color:${m.color}">${ring(sc, d.quiz.length, m.color)}<h2 style="color:var(--ink)">${esc(T("score"))}</h2><p style="color:var(--ink)">${esc(sc === d.quiz.length ? T("great") : T("ok"))}</p></div>
+  <div class="stack">${nx ? `<button class="btn" style="background:${nx.color}" data-go="${nx.id}-c1">${esc(T("next"))}: ${esc(L(nx).title)}</button>` : ""}
+  <a class="btn g" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)" href="${esc(booklet())}" rel="noreferrer" target="_blank" data-learn="booklet-${m.id}">${esc(T("readMore"))} ↗</a>
+  <button class="btn g" data-go="${m.id}-q1" data-reset>${esc(T("retry"))}</button><button class="btn g" data-go="home">${esc(T("home"))}</button></div></div>`;
+}
+function vHelp() {
+  log({ev:"help_open"});
+  const row = h => { const href = h.href || `tel:${h.tel || h.num}`;
+    return `<a class="hrow ${h.hi?"hw":""}" href="${esc(href)}" data-tel="${esc(h.num)}" ${h.href?'rel="noreferrer" target="_blank"':""}><span class="n">${esc(h.num)}</span><span><b>${esc(h[S.lang][0])}</b><span>${esc(h[S.lang][1])}</span></span></a>`; };
+  const links = C.learn.map(k => { const u = typeof k.href === "string" ? k.href : k.href[S.lang];
+    return `<a class="lrow" href="${esc(u)}" rel="noreferrer" target="_blank" data-learn="${esc(k.en)}">${esc(k[S.lang])}<span aria-hidden="true">↗</span></a>`; }).join("");
+  return bar(T("help"), "home", "#c62828") + `<div class="pad"><h2>${esc(T("helpTitle"))}</h2><div class="hl">${C.help.map(row).join("")}</div>
+  <p class="note">${esc(T("helpNote"))}</p>
+  <h2 style="margin-top:26px">${esc(T("learnMore"))}</h2><div class="ll">${links}</div><p class="note">${esc(T("needsNet"))}</p></div>`;
+}
+const booklet = () => C.learn[0].href[S.lang || "en"];
+function vAdmin() {
+  const rows = M.map(m => { const q = S.log.filter(e => e.ev === "pick" && e.m === m.id), dn = S.log.filter(e => e.ev === "quiz_done" && e.m === m.id);
+    const pc = q.length ? Math.round(100*q.filter(e => e.ok).length/q.length) : "-";
+    return `<tr><td>${esc(m.id)}</td><td class="r">${dn.length}</td><td class="r">${q.length}</td><td class="r">${pc}${q.length?"%":""}</td></tr>`; }).join("");
+  return bar("Facilitator", "home") + `<div class="pad"><h2>Pilot data on this phone</h2>
+  <p style="font-size:15px">Device ID <b>${esc(S.sid)}</b> · code <b>${esc(S.code||"none")}</b> · consent <b>${esc(S.consent||"not asked")}</b><br>
+  ${S.log.length} events stored · ${S.queue.length} waiting to send · endpoint ${CONFIG.endpoint ? "set" : "not set"}</p>
+  <table><thead><tr><th>Lesson</th><th class="r">Quizzes</th><th class="r">Answers</th><th class="r">Correct</th></tr></thead><tbody>${rows}</tbody></table>
+  <p style="font-size:15px;margin-top:14px">Survey on this phone: baseline ${S.sv.base.done ? S.sv.base.score+"/"+nK : (S.sv.base.skipped ? "skipped" : "not done")} · endline ${S.sv.end.done ? S.sv.end.score+"/"+nK : "not done"} · <button class="btn g" style="height:40px;font-size:14px" data-go="end">Open endline</button></p>
+  <label for="csv">CSV export</label><textarea id="csv" readonly>${esc(csv())}</textarea>
+  <div class="row"><button class="btn" data-act="copy">Copy CSV</button><button class="btn" data-act="dl">Download CSV</button>${CONFIG.endpoint?'<button class="btn" data-act="send">Send now</button>':""}<button class="btn g" data-act="clear">Clear pilot data</button></div></div>`;
+}
+function csv() {
+  const cols = ["ts","sid","code","lang","ev","phase","item","ans","m","c","q","pick","ok","score","of","conf"];
+  return [cols.join(",")].concat(S.log.map(e => cols.map(k => { const v = e[k] ?? ""; return /[",\n]/.test(v) ? `"${String(v).replace(/"/g,'""')}"` : v; }).join(","))).join("\n");
+}
+
+
+// ---------- baseline / endline survey ----------
+const SV = window.SURVEY, U = k => SV.ui[S.lang || "en"][k];
+const svItems = ph => SV.items.filter(it => !it.phase || it.phase === ph);
+function svScore(ph) { return SV.items.filter(it => it.type === "mcq").reduce((n,it) => n + (S.sv[ph].ans[it.id] === it.a ? 1 : 0), 0); }
+const nK = SV.items.filter(it => it.type === "mcq").length;
+const allDone = () => M.every(m => S.prog[m.id] && S.prog[m.id].best != null);
+function vSvIntro(ph) {
+  return bar(U(ph+"Title"), ph === "base" ? "consent" : "home") + `<div class="card"><h2>${esc(U(ph+"Title"))}</h2><p>${esc(U(ph+"Intro"))}</p>${listenBtn(ph+"-intro", U(ph+"Intro"))}</div>
+  <div class="stack"><button class="btn" data-go="${ph}-1">${esc(U("begin"))}</button>${ph === "base" ? `<button class="btn g" data-svskip="1">${esc(U("skip"))}</button>` : ""}</div>`;
+}
+function vSvItem(ph, i) {
+  const its = svItems(ph), it = its[i], d = it[S.lang], cur = S.sv[ph].ans[it.id];
+  let body = "", say = d.q;
+  if (it.type === "mcq") {
+    const ord = d.o.map((_,j) => j).concat([-1]); // fixed order, same at baseline and endline
+    say += " " + ord.map((oi,n) => `${n+1}. ${oi < 0 ? U("dk") : d.o[oi]}`).join(". ");
+    body = `<div class="opts">${ord.map((oi,n) => `<button class="opt ${oi<0?"dk":""} ${cur===oi?"on":""}" data-sv="${oi}"><em>${n+1}</em><span>${esc(oi < 0 ? U("dk") : d.o[oi])}</span></button>`).join("")}</div>`;
+  } else if (it.type === "scale") {
+    say += " 1 " + d.lo + ", 5 " + d.hi;
+    body = `<div class="sbtn">${[1,2,3,4,5].map(v => `<button class="${cur===v?"on":""}" data-sv="${v}" aria-label="${v}">${v}</button>`).join("")}</div><div class="ends"><span>1 · ${esc(d.lo)}</span><span>${esc(d.hi)} · 5</span></div>`;
+  } else {
+    say += " " + d.o.map((o,n) => `${n+1}. ${o}`).join(". ");
+    body = `<div class="opts">${d.o.map((o,n) => `<button class="opt ${cur===n?"on":""}" data-sv="${n}"><em>${n+1}</em><span>${esc(o)}</span></button>`).join("")}</div>`;
+  }
+  return `<div style="display:flex;flex-direction:column;flex:1">${bar(U(ph+"Title"), i ? `${ph}-${i}` : ph)}
+  <div class="dots">${its.map((_,n) => `<b class="${n<=i?"on":""}" style="--mc:var(--brand);width:14px"></b>`).join("")}</div>
+  <div class="pad" style="flex:1"><div class="qn">${esc(U("item"))} ${i+1} / ${its.length}</div><p class="q">${esc(d.q)}</p>${body}${listenBtn(`sv-${it.id}`, say)}</div></div>`;
+}
+function vSvDone(ph) {
+  const sc = svScore(ph);
+  if (!S.sv[ph].done) { S.sv[ph].done = true; S.sv[ph].score = sc; save();
+    const conf = ["C1","C2","C3"].reduce((n,k) => n + (S.sv[ph].ans[k] || 0), 0);
+    log({ev:"survey_done", phase:ph, score:sc, of:nK, conf}); }
+  const cmp = ph === "end" && S.sv.base.done ? `<div class="cmp"><div><b>${S.sv.base.score}/${nK}</b><span>${esc(U("before"))}</span></div><div><b style="color:var(--brand)">${sc}/${nK}</b><span>${esc(U("now"))}</span></div></div>` : "";
+  return bar(U(ph+"Title"), "home") + `<div class="res"><h2>${esc(U("thanks"))}</h2>${ph === "base" ? `<p>${esc(U("thanksBase"))}</p>` : ""}${cmp}</div>
+  <div class="stack">${ph === "base" ? `<button class="btn" style="background:${M[0].color}" data-go="m1-c1">1. ${esc(L(M[0]).title)}</button>` : ""}<button class="btn g" data-go="home">${esc(T("home"))}</button></div>`;
+}
+
+// ---------- router ----------
+function render() {
+  stopAudio(); curBtn = null;
+  let h = location.hash.slice(1);
+  if (!S.lang && h !== "admin") h = "lang";
+  else if (CONFIG.pilot && !S.consent && !["lang","consent","admin","help"].includes(h)) h = "consent";
+  else if (!S.sv.base.done && !S.sv.base.skipped && !/^(base|consent|lang|admin|help)/.test(h)) h = "base";
+  if (!h) h = "home";
+  let out = "", mt;
+  document.documentElement.lang = S.lang || "en";
+  if (h === "lang") out = vLang();
+  else if (h === "consent") out = vConsent();
+  else if (h === "help") out = vHelp();
+  else if (h === "admin") out = vAdmin();
+  else if (mt = h.match(/^(base|end)(?:-(\d+|done))?$/)) { const ph = mt[1]; if (!mt[2]) out = vSvIntro(ph); else if (mt[2] === "done") out = vSvDone(ph); else out = vSvItem(ph, Math.min(+mt[2]-1, svItems(ph).length-1)); }
+  else if (mt = h.match(/^m(\d)-(c|q)(\d)$/)) { const mi = +mt[1]-1, i = +mt[3]-1; if (M[mi]) out = mt[2] === "c" ? vLesson(mi, Math.min(i, L(M[mi]).cards.length-1)) : vQuiz(mi, Math.min(i, L(M[mi]).quiz.length-1)); }
+  else if (mt = h.match(/^m(\d)-done$/)) { if (M[+mt[1]-1]) out = vDone(+mt[1]-1); }
+  if (!out && h !== "home" && !/done$/.test(h)) out = vHome();
+  if (!out && h === "home") out = vHome();
+  if (out) { app.innerHTML = out; window.scrollTo(0,0); }
+}
+window.addEventListener("hashchange", render);
+
+let taps = 0, tapT;
+app.addEventListener("click", ev => {
+  const t = ev.target.closest("button,a,#brand"); if (!t) return;
+  if (t.id === "brand") { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 2500); if (taps >= 5) { taps = 0; location.hash = "admin"; } return; }
+  if (t.dataset.exit != null) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S))); } catch(e) {} location.hash = ""; return; }
+  if (t.dataset.tel) { log({ev:"call_tap", q:t.dataset.tel}); return; }
+  if (t.dataset.learn) { log({ev:"learn_tap", q:t.dataset.learn}); return; }
+  if (t.dataset.lang) { S.lang = t.dataset.lang; save(); location.hash = CONFIG.pilot && !S.consent ? "consent" : "home"; return; }
+  if (t.dataset.consent) { const c = document.getElementById("code"); S.code = c ? c.value.trim().slice(0,12) : ""; S.consent = t.dataset.consent; save();
+    if (S.consent === "yes") log({ev:"consent"}); location.hash = S.sv.base.done ? "home" : "base"; return; }
+  if (t.dataset.say) { play(t, t.dataset.say, t.dataset.text); return; }
+  if (t.dataset.pick != null && QZ) { const mt = location.hash.match(/^#m(\d)-q(\d)$/); if (!mt) return;
+    const qi = +mt[2]-1, q = L(M[QZ.mi]).quiz[qi], pk = +t.dataset.pick; QZ.ans[qi] = pk;
+    log({ev:"pick", m:M[QZ.mi].id, q:qi+1, pick:pk, ok:pk === q.a ? 1 : 0}); render(); return; }
+  if (t.dataset.svskip) { S.sv.base.skipped = true; save(); log({ev:"survey_skip", phase:"base"}); location.hash = "home"; return; }
+  if (t.dataset.sv != null) { const mt = location.hash.match(/^#(base|end)-(\d+)$/); if (!mt) return;
+    const ph = mt[1], i = +mt[2]-1, its = svItems(ph), it = its[i], v = +t.dataset.sv;
+    if (S.sv[ph].done) return;
+    S.sv[ph].ans[it.id] = v; save();
+    log({ev:"survey", phase:ph, item:it.id, ans:it.type === "scale" ? v : v + 1, ok:it.type === "mcq" ? (v === it.a ? 1 : 0) : ""});
+    t.classList.add("on"); setTimeout(() => { location.hash = i < its.length-1 ? `${ph}-${i+2}` : `${ph}-done`; }, 220); return; }
+  if (t.dataset.reset != null) QZ = null;
+  if (t.dataset.act === "copy") { const a = document.getElementById("csv"); try { navigator.clipboard.writeText(a.value).then(() => toast("Copied"), () => { a.select(); toast("Select all and copy"); }); } catch(e) { a.select(); } return; }
+  if (t.dataset.act === "dl") { try { const u = URL.createObjectURL(new Blob([csv()], {type:"text/csv"})); const a = document.createElement("a"); a.href = u; a.download = `cybersafelanka-${S.sid}.csv`; document.body.appendChild(a); a.click(); a.remove(); } catch(e) { toast("Download not allowed here. Use Copy."); } return; }
+  if (t.dataset.act === "send") { send(); toast("Sending…"); return; }
+  if (t.dataset.act === "clear") { if (t.dataset.sure) { S.log = []; S.queue = []; save(); render(); } else { t.dataset.sure = 1; t.textContent = "Tap again to clear"; } return; }
+  if (t.dataset.go != null) { const g = t.dataset.go; if (location.hash.slice(1) === g) render(); else location.hash = g; }
+});
+// Quick exit: leave the page entirely (works in the hosted app)
+document.addEventListener("click", ev => { const a = ev.target.closest("[data-exit]"); if (a && window.top === window) { ev.preventDefault(); location.replace(CONFIG.exitUrl); } });
+
+render();
+if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && window.top === window) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch(e) {} }
+send();
+}
+</script>
+</body>
+</html>
