@@ -17,7 +17,7 @@ Upload this folder to any static HTTPS host, such as GitHub Pages, Netlify or a 
 - `partners`: the footer credits (UNSW Sydney, LK Foundation as implementation partner, Sasakawa Peace Foundation as funder). Put the logo files in `logos/` as `unsw.png`, `lk-foundation.png` and `sasakawa.png`, ideally under 20 KB each. Until a file is there, the footer shows the name as text.
 
 ## Pilot data
-- **Sending results to a Google Sheet:** `tools/google-apps-script.gs` receives the app's anonymous events and writes them to a Sheet, one row per event. Setup steps are at the top of that file. Paste the web app URL into `endpoint`, push the change, and phones start sending (with a queue when offline).
+- **Sending results to a Google Sheet:** `tools/google-apps-script.gs` receives the app's anonymous events and writes them to a Sheet in two tabs: `events` (one row per event, the raw log) and `participants` (one row per person, with baseline and endline answers side by side, scores, lesson results and help use). Setup steps are at the top of that file. Paste the web app URL into `endpoint`, push the change, and phones start sending (with a queue when offline).
 - **Before collecting real data:** confirm with your ethics approval that storing de-identified data in Google is allowed. Otherwise, point `endpoint` at a UNSW-hosted service that accepts the same JSON.
 - On first use the app shows a consent screen. "Continue without sharing" turns logging off.
 - What it logs: a random device ID, an optional participant code, the language, cards viewed, each answer (right or wrong), quiz scores, and taps on the help page and hotline numbers. It does not log names, phone numbers or contacts.
