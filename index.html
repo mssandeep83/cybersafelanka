@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b5cad">
+<meta name="theme-color" content="#00534e">
 <title>CyberSafeLanka</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* VOICE everyday, warm and plain: a friend on the bus, not a lecture
    IDEA a handloom swatch book: each lesson is a woven, stitched fabric swatch
    PICTURE one simple woven-ground illustration per card, large above the words
-   COLOUR white ground, signal blue #0b5cad leads, gold heart accent, one colour per lesson
+   COLOUR white ground, deep green #00534e leads, gold island accent, one colour per lesson
    TYPE the phone's own Sinhala/Tamil/Latin system fonts, nothing to download
    LAYOUT one column, phone first: bar, picture, words, big buttons at thumb height */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d13);--ink:light-dark(#1d1218,#f6eef2);--soft:light-dark(#6e5a64,#c7b4bd);--surf:light-dark(#faf2f6,#24161e);--line:light-dark(#ecd9e2,#3c2833);--brand:#0b5cad;--gold:#f2b01e;--ok:light-dark(#1b7f3b,#5fd08a);--bad:light-dark(#c62828,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d13);--ink:light-dark(#1d1218,#f6eef2);--soft:light-dark(#6e5a64,#c7b4bd);--surf:light-dark(#faf2f6,#24161e);--line:light-dark(#ecd9e2,#3c2833);--brand:#00534e;--gold:#f2b01e;--ok:light-dark(#1b7f3b,#5fd08a);--bad:light-dark(#c62828,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -30,7 +30,7 @@ button{cursor:pointer;border:0;background:none}
 .hero{background:var(--brand);color:#fff;padding:22px 18px 26px;position:relative;overflow:hidden}
 .hero h1{margin:0;font-size:clamp(30px,9vw,38px);line-height:1.05;letter-spacing:-.02em}
 .hero p{margin:6px 0 0;font-size:17px;opacity:.92;max-width:60%}
-.hero svg.spool{position:absolute;right:16px;bottom:14px;width:96px;height:84px}
+.hero svg.spool{position:absolute;right:16px;bottom:14px;width:92px;height:92px}
 .hero .lchip{margin-top:14px;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:600}
 .pad{padding:18px 16px}
 h2{font-size:22px;margin:4px 0 12px;line-height:1.2}
@@ -531,7 +531,7 @@ const ICON = {
   stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
   tel:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>'
 };
-const SPOOL = '<svg class="spool" viewBox="0 0 150 130" aria-hidden="true"><circle cx="96" cy="70" r="58" fill="rgba(255,255,255,.08)"/><path d="M46 52 a72 72 0 0 1 100 0" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><path d="M64 70 a46 46 0 0 1 64 0" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><path d="M96 126 q-32 -20 -32 -38 q0 -15 15 -15 q11 0 17 10 q6 -10 17 -10 q15 0 15 15 q0 18 -32 38z" fill="#f2b01e"/></svg>';
+const SPOOL = '<svg class="spool" viewBox="0 0 106 106" aria-hidden="true"><circle cx="53" cy="53" r="52" fill="rgba(255,255,255,.12)"/><g transform="translate(3 2)"><path d="M41 6 C47 5 53 13 59 23 C67 35 80 55 78 75 C76 89 64 96 52 96 C40 96 30 89 28 77 C26 61 30 44 34 29 C36 18 36 7 41 6Z" fill="#f2b01e"/><circle cx="51" cy="56" r="8" fill="#00534e"/><path d="M47 59 h8 l3 17 h-14z" fill="#00534e"/></g></svg>';
 
 // ---------- state ----------
 let S = {lang:null, consent:null, code:"", sid:"", prog:{}, log:[], queue:[], sv:{base:{ans:{}}, end:{ans:{}}}};
