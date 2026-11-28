@@ -1,5 +1,5 @@
 // Offline cache: the app shell is stored on first visit; audio clips are stored the first time they play.
-const CACHE = "cybersafelanka-v5";
+const CACHE = "cybersafelanka-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

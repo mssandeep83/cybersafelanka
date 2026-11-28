@@ -60,7 +60,7 @@ learn: [
  {href:"https://www.hithawathi.lk/how-to-get-help/", en:"How to get help", si:"උදව් ලබාගන්නේ කෙසේද", ta:"உதவி பெறுவது எப்படி"}
 ],
 modules: [
-{ id:"m1", color:"#c2185b", pics:["call","otp","nokey","link","stop"],
+{ id:"m1", color:"#0b7a53", pics:["call","otp","nokey","link","stop"],
  en:{ title:"Scam calls, SMS and OTP", sub:"Fake calls, links and secret codes",
   cards:[
    "A call says you won a prize, or your bank account is blocked. The caller sounds kind, but in a hurry.",
@@ -130,7 +130,7 @@ modules: [
    {q:"எந்த PIN மிகவும் பாதுகாப்பானது?", o:["1234","உங்கள் பிறந்த ஆண்டு","உங்களுக்கு மட்டும் தெரிந்த, உங்களுடன் தொடர்பில்லாத எண்"], a:2, e:"1234 மற்றும் பிறந்த ஆண்டை எளிதில் ஊகிக்கலாம்."},
    {q:"பஸ்ஸில் உங்கள் தொலைபேசி திருடப்பட்டது. முதலில் என்ன செய்ய வேண்டும்?", o:["சில நாட்கள் காத்திருப்பேன்","தொலைபேசி நிறுவனத்தையும் வங்கியையும் அழைத்து SIM மற்றும் கணக்குகளை முடக்குவேன்","அதைப் பற்றி Facebook-இல் பதிவிடுவேன்"], a:1, e:"விரைவாக முடக்கினால் திருடனால் உங்கள் OTP-ஐயும் பணத்தையும் பெற முடியாது."}]}
 },
-{ id:"m3", color:"#5e35b1", pics:["privacy","photo","shield","report","friends"],
+{ id:"m3", color:"#2e7d32", pics:["privacy","photo","shield","report","friends"],
  en:{ title:"Privacy, image abuse and harassment", sub:"Your photos, your choice",
   cards:[
    "Your photos and details belong to you. In Facebook, TikTok and WhatsApp settings, choose that only people you know can see your posts and profile photo.",
@@ -165,7 +165,7 @@ modules: [
    {q:"உங்கள் WhatsApp சுயவிவரப் படத்தை யார் பார்க்கலாம் என்பதற்குச் சிறந்த அமைப்பு:", o:["அனைவரும் (Everyone)","எனது தொடர்புகள் (My contacts)","பரவாயில்லை"], a:1, e:"தெரியாதவர்கள் உங்கள் படத்தை எடுத்துத் தவறாகப் பயன்படுத்தலாம்."},
    {q:"உங்கள் தோழியின் படம் ஒரு குழு அரட்டையில் பகிரப்படுகிறது. அவளுக்கு எது மிகவும் உதவும்?", o:["மற்றவர்களை எச்சரிக்க அதை forward செய்வேன்","அது அவளுடைய தவறு என்பேன்","அவளுக்கு ஆதரவளித்து, பகிராமல், முறையிட உதவுவேன்"], a:2, e:"Forward செய்வது தீங்கை அதிகரிக்கும். ஆதரவும் முறையீடும் அவளைப் பாதுகாக்கும்."}]}
 },
-{ id:"m4", color:"#d35400", pics:["ad","flags","agency","loan","tasks"],
+{ id:"m4", color:"#558b2f", pics:["ad","flags","agency","loan","tasks"],
  en:{ title:"Fake jobs and overseas offers", sub:"Spot job and loan traps",
   cards:[
    "Ads on Facebook, TikTok and WhatsApp promise high-paid jobs abroad, or easy work from home. Many of them are traps.",
@@ -200,7 +200,7 @@ modules: [
    {q:"ஒரு WhatsApp குழு வீடியோக்களை like செய்ததற்கு ரூ. 500 தந்தது. இப்போது பெரிய பணிகளுக்கு ரூ. 10,000 வைப்புச் செய்யச் சொல்கிறது.", o:["பணத்தை வைப்புச் செய்வேன்","நிறுத்துவேன். இது மோசடி. குழுவிலிருந்து வெளியேறி முறையிடுவேன்","நண்பர்களையும் சேரச் சொல்வேன்"], a:1, e:"முதலில் சிறிய தொகை தருவது உங்கள் நம்பிக்கையைப் பெறவே. வைப்புச் செய்த பணம் திரும்பக் கிடைக்காது."},
    {q:"போலி வேலையின் எச்சரிக்கை அறிகுறி எது?", o:["நிறுவன அலுவலகத்தில் நேர்முகத் தேர்வு","வேலை கிடைக்கும் முன் பணம் செலுத்தச் சொல்வது","எழுத்துமூல ஒப்பந்தம்"], a:1, e:"உண்மையான முதலாளிகள் வேலை தர உங்களிடம் பணம் கேட்பதில்லை."}]}
 },
-{ id:"m5", color:"#455a64", pics:["pass","twofa","url","reset","lost"],
+{ id:"m5", color:"#00695c", pics:["pass","twofa","url","reset","lost"],
  en:{ title:"Passwords and phone safety", sub:"Lock your accounts and your phone",
   cards:[
    "A strong password is long and mixes letters, numbers and symbols. Do not use your birthday, name, ID number or phone number.",
